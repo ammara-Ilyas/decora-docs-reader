@@ -1,0 +1,8 @@
+{
+  "appId": "studio.optify.pdfreader",
+  "appName": "PDF Reader",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
