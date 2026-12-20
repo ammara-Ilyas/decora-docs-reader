@@ -10,7 +10,6 @@ import {
   MoreVertical,
   PlayCircle,
   Search,
-  Settings,
   Sparkles,
   Star,
   Trash2,
@@ -63,8 +62,8 @@ export function HomeScreen() {
     <PageContainer hasBottomNav className="home-reference-page px-4 pt-safe">
       <header className="home-reference-header">
         <div className="home-header-brand">
-          <p>All Your Documents, One Place</p>
-          <h1>Docora</h1>
+          <p>Your Documents, Organized.</p>
+          <h1 className="home-brand-title">Decora Docs Reader</h1>
         </div>
         <div className="home-header-actions" role="toolbar" aria-label="Quick actions">
           <button
@@ -87,12 +86,16 @@ export function HomeScreen() {
           </button>
           <button
             type="button"
-            aria-label="Open settings"
-            onClick={() => navigate('/settings')}
+            aria-label="Search documents"
+            onClick={() =>
+              navigate('/search?category=all', {
+                state: { category: 'all', from: '/home' },
+              })
+            }
             className="home-round-action"
-            title="Settings"
+            title="Search Documents"
           >
-            <Settings size={18} strokeWidth={2.1} />
+            <Search size={18} strokeWidth={2.1} />
           </button>
         </div>
       </header>
@@ -144,7 +147,7 @@ export function HomeScreen() {
             aria-label="Upgrade to remove ads, open settings"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Sparkles size={18} /></span>
-            <span className="min-w-0 flex-1"><strong className="block text-[13px] font-bold text-slate-800 leading-tight">Enjoy Docora without ads</strong><span className="block text-[11px] text-slate-500 mt-0.5">Explore your ad-free options</span></span>
+            <span className="min-w-0 flex-1"><strong className="block text-[13px] font-bold text-slate-800 leading-tight">Enjoy Decora Docs Reader without ads</strong><span className="block text-[11px] text-slate-500 mt-0.5">Explore your ad-free options</span></span>
             <span className="text-xs font-bold text-blue-600">Upgrade</span><ChevronRight size={17} className="shrink-0 text-blue-600" />
           </button>
           <button
@@ -195,7 +198,7 @@ export function HomeScreen() {
           <EmptyState
             type="default"
             title="No Documents Yet"
-            description="Tap below to import documents from your device, or open any file using 'Open with Docora'."
+            description="Tap below to import documents from your device, or open any file using 'Open with Decora Docs Reader'."
             actionLabel="Import Documents"
             onAction={importDocuments}
           />

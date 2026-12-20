@@ -4,7 +4,7 @@ import { MoreVertical, Star } from 'lucide-react';
 import { DocumentIcon } from './DocumentIcon';
 import { useDocuments } from '../context/DocumentContext';
 
-export function DocumentCard({ doc, compact = false }) {
+export function DocumentCard({ doc, compact = false, layout = 'list' }) {
   const navigate = useNavigate();
   const { toggleFavorite, openActionMenu, markDocumentOpened } = useDocuments();
 
@@ -34,7 +34,7 @@ export function DocumentCard({ doc, compact = false }) {
   return (
     <div
       onClick={handleCardClick}
-      className={`document-card group relative bg-white border border-teal-900/5 rounded-2xl p-3.5 transition-all duration-200 active:scale-[0.99] shadow-sm hover:shadow-card flex items-center gap-3.5 cursor-pointer ${
+      className={`document-card document-card-${layout} group relative bg-white border border-teal-900/5 rounded-2xl p-3.5 transition-all duration-200 active:scale-[0.99] shadow-sm hover:shadow-card flex items-center gap-3.5 cursor-pointer ${
         compact ? 'py-2.5' : ''
       }`}
     >

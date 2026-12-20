@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Docora</string>
-    <string name="title_activity_main">Docora</string>
-    <string name="package_name">studio.optify.pdfreader</string>
-    <string name="custom_url_scheme">studio.optify.pdfreader</string>
+    <string name="app_name">Decora Docs Reader</string>
+    <string name="title_activity_main">Decora Docs Reader</string>
+    <string name="package_name">com.apexoratechnologies.docora</string>
+    <string name="custom_url_scheme">com.apexoratechnologies.docora</string>
 </resources>

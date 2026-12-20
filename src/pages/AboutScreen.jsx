@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { PageContainer } from '../components/PageContainer';
-import { DocoraLogo } from '../components/DocoraLogo';
+import { DecoraLogo } from '../components/DecoraLogo';
 import { useAppVersion } from '../hooks/useAppVersion';
 
 export function AboutScreen() {
@@ -23,29 +23,29 @@ export function AboutScreen() {
       {/* Sticky Header */}
       <AppHeader
         title="About Us"
-        subtitle="About Docora &amp; Developer Information"
+        subtitle="Decora Docs Reader by Apexora Technologies"
         showBack={true}
         onBack={() => navigate('/settings')}
       />
 
       {/* App Logo & Intro Card */}
       <div
-        style={{ background: 'linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #EAF1FF 0%, #FFFFFF 100%)' }}
         className="mt-3 mb-6 p-6 rounded-3xl border border-blue-100 shadow-[0_8px_24px_rgba(16,27,51,0.08)] text-center flex flex-col items-center"
       >
         <div className="w-16 h-16 rounded-3xl overflow-hidden shadow-md mb-3 border border-blue-200/70">
-          <DocoraLogo size={64} />
+          <DecoraLogo size={64} />
         </div>
 
         <h2 className="text-xl font-black text-slate-900 tracking-tight">
-          Docora
+          Decora Docs Reader
         </h2>
         <p className="text-xs font-semibold text-primary uppercase tracking-wider mt-0.5">
-          All Your Documents, One Place
+          Your Documents, Organized.
         </p>
 
         <div className="flex items-center gap-2 mt-3">
-          <span className="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
+          <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
             {version ? `Version ${version}` : 'Version unavailable'}
           </span>
           <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold flex items-center gap-1">
@@ -55,7 +55,7 @@ export function AboutScreen() {
         </div>
 
         <p className="text-xs text-slate-600 mt-4 max-w-sm leading-relaxed">
-          Docora is a document reader and manager for Android by Apexora Technologies. Read, manage &amp; organize PDF, Word, Excel, PowerPoint, and image documents easily in one place. Optional advertising and Google Play purchases use internet services.
+          Decora Docs Reader is a document management and reading application that helps users access, organize and manage their documents in one convenient place.
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export function AboutScreen() {
         </div>
 
         <div className="bg-white p-4 rounded-2xl border border-teal-900/5 shadow-xs flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-teal-50 text-primary flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
             <Zap size={20} />
           </div>
           <div>
@@ -102,7 +102,7 @@ export function AboutScreen() {
               Storage Access Framework (SAF)
             </h4>
             <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              We never ask for broad file scanning permissions (<code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded">MANAGE_EXTERNAL_STORAGE</code>). Only documents you explicitly choose or open with Docora are kept in your app-private sandbox.
+              We never ask for broad file scanning permissions (<code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded">MANAGE_EXTERNAL_STORAGE</code>). Documents selected or opened in Decora Docs Reader may be copied into app-private storage so they remain available in your library.
             </p>
           </div>
         </div>
@@ -133,7 +133,7 @@ export function AboutScreen() {
           <div>
             <h4 className="text-sm font-bold text-slate-800">Apexora Technologies</h4>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Creator of Docora — focused on clean, fast, and reliable document reading and organization tools for mobile devices.
+              Developer of Decora Docs Reader — focused on clean, reliable document reading and organization tools for mobile devices.
             </p>
           </div>
         </div>

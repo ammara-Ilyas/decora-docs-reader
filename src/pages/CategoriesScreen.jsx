@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { FolderPlus, Search } from 'lucide-react';
+import { FolderPlus, Grid2X2, List, Search } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { DocumentCard } from '../components/DocumentCard';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
@@ -16,6 +16,23 @@ export function CategoriesScreen() {
   const [activeType, setActiveType] = useState(type || 'all');
   const [sortBy, setSortBy] = useState('recent'); // 'recent' | 'name' | 'size'
   const [isLoading, setIsLoading] = useState(false);
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      const savedView = localStorage.getItem('decora-document-view')
+        || localStorage.getItem('docora-document-view');
+      return savedView === 'list' ? 'list' : 'grid';
+    } catch {
+      return 'grid';
+    }
+  });
+
+  const handleViewModeChange = (nextMode) => {
+    setViewMode(nextMode);
+    try {
+      localStorage.setItem('decora-document-view', nextMode);
+      localStorage.removeItem('docora-document-view');
+    } catch {}
+  };
 
   // Sync route param with state
   useEffect(() => {
@@ -65,7 +82,7 @@ export function CategoriesScreen() {
     <PageContainer hasBottomNav={true} className="reference-page px-4">
       {/* Sticky Header */}
       <AppHeader
-        title="Decora"
+        title={activeType === 'all' ? 'All Docs' : currentCategory.name}
         subtitle={`${currentCategory.name} • ${filteredDocuments.length} ${
           filteredDocuments.length === 1 ? 'document' : 'documents'
         }`}
@@ -117,9 +134,9 @@ export function CategoriesScreen() {
       </div>
 
       {/* Sort Controls */}
-      <div className="flex items-center justify-between text-xs px-1 py-1.5 mb-2">
+      <div className="category-sort-row">
         <span className="text-slate-500 font-medium">Sort by:</span>
-        <div className="flex items-center gap-1.5">
+        <div className="category-sort-options">
           {[
             { id: 'recent', label: 'Recent' },
             { id: 'name', label: 'Name' },
@@ -139,6 +156,26 @@ export function CategoriesScreen() {
             </button>
           ))}
         </div>
+        <div className="document-view-toggle" aria-label="Document view">
+          <button
+            type="button"
+            onClick={() => handleViewModeChange('grid')}
+            className={viewMode === 'grid' ? 'is-active' : ''}
+            aria-label="Grid view"
+            aria-pressed={viewMode === 'grid'}
+          >
+            <Grid2X2 size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => handleViewModeChange('list')}
+            className={viewMode === 'list' ? 'is-active' : ''}
+            aria-label="List view"
+            aria-pressed={viewMode === 'list'}
+          >
+            <List size={16} />
+          </button>
+        </div>
       </div>
 
       {/* Document List / States */}
@@ -154,9 +191,9 @@ export function CategoriesScreen() {
             onAction={importDocuments}
           />
         ) : (
-          <div className="document-list space-y-2.5 pb-4">
+          <div className={`document-list pb-4 ${viewMode === 'grid' ? 'document-grid-view' : 'document-list-view'}`}>
             {filteredDocuments.map((doc) => (
-              <DocumentCard key={doc.id} doc={doc} />
+              <DocumentCard key={doc.id} doc={doc} layout={viewMode} />
             ))}
           </div>
         )}

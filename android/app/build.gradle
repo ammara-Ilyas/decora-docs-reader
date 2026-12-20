@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "studio.optify.pdfreader"
+    namespace "com.apexoratechnologies.docora"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "studio.optify.pdfreader"
+        applicationId "com.apexoratechnologies.docora"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

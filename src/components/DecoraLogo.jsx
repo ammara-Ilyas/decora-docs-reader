@@ -1,10 +1,10 @@
 import React, { useId } from 'react';
 
-export function DocoraLogo({ size = 56, className = '', showBadge = true }) {
+export function DecoraLogo({ size = 56, className = '', showBadge = true }) {
   const uid = useId().replace(/:/g, '');
-  const bgId = `docora-badge-bg-${uid}`;
-  const linesId = `docora-accent-lines-${uid}`;
-  const foldId = `docora-fold-${uid}`;
+  const bgId = `decora-badge-bg-${uid}`;
+  const linesId = `decora-accent-lines-${uid}`;
+  const foldId = `decora-fold-${uid}`;
 
   return (
     <svg

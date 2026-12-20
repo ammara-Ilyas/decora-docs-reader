@@ -9,7 +9,7 @@ import { CATEGORIES } from '../utils/mockDocuments';
 import { extractDocumentText, findTextMatches } from '../services/documentTextService';
 
 const SEARCH_CATEGORIES = [
-  { id: 'all', label: 'All Docs' },
+  { id: 'all', label: 'All Formats' },
   { id: 'pdf', label: 'PDF' },
   { id: 'word', label: 'Word' },
   { id: 'excel', label: 'Excel' },
@@ -261,61 +261,43 @@ export function SearchScreen() {
     <PageContainer hasBottomNav={false} className="reference-page search-screen-enter px-4">
       {/* Midnight Pro Search Header */}
       <header className="search-pro-header pt-safe sticky top-0 z-30 pb-3.5">
-        {/* Top Row: Back Button + Heading */}
-        <div className="flex items-center justify-between gap-3 pt-2 pb-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={handleBack}
-              aria-label="Go back"
-              className="search-back-button"
-            >
-              <ArrowLeft size={19} strokeWidth={2.2} />
-            </button>
-            <div className="min-w-0">
-              <h1 className="search-screen-title truncate">Search Documents</h1>
-              <p className="search-screen-subtitle truncate">
-                {filterFormat === 'all'
-                  ? `Searching all ${documents.length} local documents`
-                  : `Filtered by ${activeCategoryObj.label} (${categoryCounts[filterFormat] ?? 0})`}
-              </p>
-            </div>
+        <div className="flex items-center gap-3 pt-2 pb-3">
+          <button
+            type="button"
+            onClick={handleBack}
+            aria-label="Go back"
+            className="search-back-button"
+          >
+            <ArrowLeft size={19} strokeWidth={2.2} />
+          </button>
+
+          <div className="search-input-box">
+            <Search size={17} strokeWidth={2.1} className="search-input-icon shrink-0" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={getPlaceholder()}
+              autoFocus
+              aria-label="Search documents"
+              className="search-input-field"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={handleClear}
+                aria-label="Clear search"
+                className="search-clear-button"
+              >
+                <X size={15} strokeWidth={2.4} />
+              </button>
+            )}
           </div>
-
-          {filterFormat !== 'all' && (
-            <span className="search-active-pill shrink-0">
-              {activeCategoryObj.label}
-            </span>
-          )}
-        </div>
-
-        {/* Prominent Rounded Search Input */}
-        <div className="search-input-box">
-          <Search size={18} strokeWidth={2.2} className="search-input-icon shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={getPlaceholder()}
-            autoFocus
-            aria-label="Search documents"
-            className="search-input-field"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={handleClear}
-              aria-label="Clear search"
-              className="search-clear-button"
-            >
-              <X size={15} strokeWidth={2.4} />
-            </button>
-          )}
         </div>
 
         {/* Category Filter Chips */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3">
+        <div className="search-filter-row">
           {SEARCH_CATEGORIES.map((cat) => {
             const isSelected = filterFormat === cat.id;
             return (
@@ -326,9 +308,6 @@ export function SearchScreen() {
                 className={`search-filter-chip ${isSelected ? 'is-selected' : ''}`}
               >
                 <span>{cat.label}</span>
-                <span className={`search-chip-count ${isSelected ? 'is-selected' : ''}`}>
-                  {categoryCounts[cat.id] ?? 0}
-                </span>
               </button>
             );
           })}
@@ -351,40 +330,31 @@ export function SearchScreen() {
           </div>
         ) : !hasQuery ? (
           /* Initial / Empty Search State */
-          <div className="search-empty-card">
-            <div className="search-empty-halo">
-              <Search size={30} strokeWidth={2} />
+          <section className="search-suggested-section">
+            <div className="search-suggestions-label">
+              <Sparkles size={15} className="text-blue-600" />
+              <span>SUGGESTED SEARCHES</span>
             </div>
-            <h2>Search your documents</h2>
-            <p>
-              {filterFormat === 'all'
-                ? 'Find files instantly by filename, extension (.pdf, .docx), document type, or content.'
-                : `Searching within ${activeCategoryObj.label} documents. Type a filename, extension, or keyword to begin.`}
+            <div className="search-suggestion-chips">
+              {['Report', 'Contract', 'Budget', 'Blueprint', 'Presentation', 'PDF', 'Scan'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => {
+                    setQuery(tag);
+                    inputRef.current?.focus();
+                  }}
+                  className="search-suggestion-chip"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <p className="search-help-text">
+              Search filenames and text in PDFs, DOCX, spreadsheets and PPTX.
+              Scanned images are not searchable without OCR.
             </p>
-
-            {/* Quick Suggestion Chips */}
-            <div className="search-suggestions-block">
-              <div className="search-suggestions-label">
-                <Sparkles size={13} className="text-blue-600" />
-                <span>Quick Searches</span>
-              </div>
-              <div className="flex flex-wrap justify-center gap-2">
-                {QUICK_FILTERS.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => {
-                      setQuery(tag);
-                      inputRef.current?.focus();
-                    }}
-                    className="search-suggestion-chip"
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
+          </section>
         ) : searchResults.length === 0 ? (
           /* No Results State */
           <div className="search-empty-card">

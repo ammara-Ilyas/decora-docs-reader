@@ -1,4 +1,4 @@
-package studio.optify.pdfreader;
+package com.apexoratechnologies.docora;
 
 import android.content.Intent;
 import android.os.Bundle;

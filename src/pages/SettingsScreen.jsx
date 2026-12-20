@@ -24,7 +24,7 @@ import { AppReviewService } from '../services/appReviewService';
 import { AppUpdateService } from '../services/appUpdateService';
 import { useAppVersion } from '../hooks/useAppVersion';
 import { MonetizationSettings } from '../components/MonetizationSettings';
-import { DocoraLogo } from '../components/DocoraLogo';
+import { DecoraLogo } from '../components/DecoraLogo';
 
 export function SettingsScreen() {
   const navigate = useNavigate();
@@ -52,9 +52,9 @@ export function SettingsScreen() {
   // 2. Handle Share App
   const handleShareApp = async () => {
     const shareData = {
-      title: 'Docora - All Your Documents, One Place',
-      text: 'Check out Docora by Apexora Technologies — read, manage & organize all your documents easily in one place.',
-      url: 'https://play.google.com/store/apps/details?id=studio.optify.pdfreader',
+      title: 'Decora Docs Reader',
+      text: 'Decora Docs Reader by Apexora Technologies — Your Documents, Organized.',
+      url: 'https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora',
     };
 
     if (navigator.share) {
@@ -74,11 +74,11 @@ export function SettingsScreen() {
   const copyShareLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(
-        'https://play.google.com/store/apps/details?id=studio.optify.pdfreader'
+        'https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora'
       );
       showToast('Play Store link copied to clipboard');
     } else {
-      showToast('Sharing link: https://play.google.com/store/apps/details?id=studio.optify.pdfreader');
+      showToast('Sharing link: https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora');
     }
   };
 
@@ -106,191 +106,108 @@ export function SettingsScreen() {
         onBack={() => navigate('/home')}
       />
 
-      {/* App Branding Card */}
       <div
+        className="settings-brand-card"
         style={{ background: 'linear-gradient(135deg, #101B33 0%, #1E3A8A 100%)' }}
-        className="mt-3 mb-6 p-5 rounded-3xl text-white shadow-[0_12px_28px_rgba(16,27,51,0.22)] border border-blue-400/20 relative overflow-hidden"
       >
-        <div className="relative z-10 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
-            <DocoraLogo size={56} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-black text-white tracking-tight leading-tight drop-shadow-xs">
-              Docora
-            </h2>
-            <p className="text-xs text-blue-200 font-semibold mt-0.5">
-              All Your Documents, One Place
-            </p>
-            <div className="flex flex-wrap items-center gap-2 mt-2.5">
-              <span className="whitespace-nowrap px-3 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold tracking-wider">
-                {version ? `v${version}` : 'Version unavailable'}
-              </span>
-              <span className="whitespace-nowrap px-3 py-0.5 rounded-full bg-blue-500/20 border border-blue-300/30 text-blue-200 text-[11px] font-bold flex items-center gap-1.5">
-                <ShieldCheck size={12} className="text-blue-200" />
-                <span>Offline reading</span>
-              </span>
-            </div>
+        <div className="settings-brand-logo">
+          <DecoraLogo size={56} />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2>Decora Docs Reader</h2>
+          <p>Your Documents, Organized.</p>
+          <div className="settings-brand-badges">
+            <span>{version ? `v${version}` : 'Version unavailable'}</span>
+            <span><ShieldCheck size={12} /> Offline reading</span>
           </div>
         </div>
-
-        {/* Decorative background glow circles */}
-        <div className="absolute -bottom-10 -right-10 w-36 h-36 rounded-full bg-white/10 pointer-events-none filter blur-xl" />
-        <div className="absolute top-0 right-1/4 w-20 h-20 rounded-full bg-blue-400/10 pointer-events-none filter blur-lg" />
       </div>
 
-      <div className="settings-grid">
-      <MonetizationSettings />
-
-      {/* Section 1: Information & Legal */}
-      <section className="mb-5">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 mb-2">
-          Information &amp; Legal
-        </h3>
-        <div className="bg-white rounded-3xl border border-teal-900/5 shadow-xs divide-y divide-slate-100 overflow-hidden">
-          {/* About Us */}
-          <button
-            type="button"
-            onClick={() => navigate('/settings/about')}
-            className="w-full flex items-center justify-between p-4 hover:bg-slate-50 active:bg-slate-100 transition-colors text-left"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-teal-50 text-primary flex items-center justify-center shrink-0">
-                <Info size={19} />
-              </div>
-              <div>
-                <span className="text-sm font-bold text-slate-800 block leading-snug">
-                  About Us
-                </span>
-                <span className="text-[11px] text-slate-500 block">
-                  Version, developer details &amp; features
-                </span>
-              </div>
-            </div>
-            <ChevronRight size={18} className="text-slate-400 shrink-0" />
-          </button>
-
-          {/* Privacy Policy */}
-          <button
-            type="button"
-            onClick={() => navigate('/settings/privacy')}
-            className="w-full flex items-center justify-between p-4 hover:bg-slate-50 active:bg-slate-100 transition-colors text-left"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <ShieldCheck size={19} />
-              </div>
-              <div>
-                <span className="text-sm font-bold text-slate-800 block leading-snug">
-                  Privacy Policy
-                </span>
-                <span className="text-[11px] text-slate-500 block">
-                  Zero cloud storage, offline data protection
-                </span>
-              </div>
-            </div>
-            <ChevronRight size={18} className="text-slate-400 shrink-0" />
-          </button>
-        </div>
-      </section>
-
-      {/* Section 2: Engagement & Sharing */}
-      <section className="mb-5">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 mb-2">
-          Engagement &amp; Sharing
-        </h3>
-        <div className="bg-white rounded-3xl border border-teal-900/5 shadow-xs divide-y divide-slate-100 overflow-hidden">
+      <div className="settings-unified-list">
+        <h3 className="settings-section-label">Settings</h3>
+        <div className="settings-grid-card">
           {/* Rate Us (In-App Review) */}
           <button
             type="button"
             onClick={handleRateUsClick}
-            className="w-full flex items-center justify-between p-4 hover:bg-slate-50 active:bg-slate-100 transition-colors text-left"
+            className="settings-grid-link"
           >
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
-                <Star size={19} className="fill-amber-400 stroke-amber-500" />
-              </div>
-              <div>
-                <span className="text-sm font-bold text-slate-800 block leading-snug">
-                  Rate Us
-                </span>
-                <span className="text-[11px] text-slate-500 block">
-                  Review on Google Play Store
-                </span>
-              </div>
+            <div className="settings-grid-icon bg-amber-50 text-amber-500">
+              <Star size={18} className="fill-amber-400 stroke-amber-500" />
             </div>
-            <div className="flex items-center gap-1.5 text-slate-400">
-              <span className="text-[11px] text-amber-600 font-semibold bg-amber-50 px-2 py-0.5 rounded-full">
-                5.0 ★
-              </span>
-              <ChevronRight size={18} />
+            <div className="settings-grid-copy">
+              <span>Rate Us</span>
+              <small>Google Play Store · 5.0 ★</small>
             </div>
+            <ChevronRight size={17} />
           </button>
 
           {/* Share App */}
           <button
             type="button"
             onClick={handleShareApp}
-            className="w-full flex items-center justify-between p-4 hover:bg-slate-50 active:bg-slate-100 transition-colors text-left"
+            className="settings-grid-link"
           >
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <Share2 size={19} />
-              </div>
-              <div>
-                <span className="text-sm font-bold text-slate-800 block leading-snug">
-                  Share App
-                </span>
-                <span className="text-[11px] text-slate-500 block">
-                  Recommend to friends and colleagues
-                </span>
-              </div>
+            <div className="settings-grid-icon bg-blue-50 text-blue-600">
+              <Share2 size={18} />
             </div>
-            <ChevronRight size={18} className="text-slate-400 shrink-0" />
+            <div className="settings-grid-copy">
+              <span>Share App</span>
+              <small>Recommend to friends</small>
+            </div>
+            <ChevronRight size={17} />
           </button>
-        </div>
-      </section>
 
-      {/* Section 3: Updates & App Maintenance */}
-      <section className="mb-5">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 mb-2">
-          Updates &amp; Maintenance
-        </h3>
-        <div className="bg-white rounded-3xl border border-teal-900/5 shadow-xs divide-y divide-slate-100 overflow-hidden">
-          {/* Check for Updates (Inline Install) */}
           <button
             type="button"
             onClick={handleCheckUpdate}
-            className="w-full flex items-center justify-between p-4 hover:bg-slate-50 active:bg-slate-100 transition-colors text-left"
+            className="settings-grid-link"
           >
-            <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                <DownloadCloud size={19} />
-              </div>
-              <div>
-                <span className="text-sm font-bold text-slate-800 block leading-snug">
-                  Check for Updates
-                </span>
-                <span className="text-[11px] text-slate-500 block">
-                  Google Play inline update installer
-                </span>
-              </div>
+            <div className="settings-grid-icon bg-purple-50 text-purple-600">
+              <DownloadCloud size={18} />
             </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="whitespace-nowrap text-[11px] font-semibold text-slate-500">{version ? `v${version}` : 'Version unavailable'}</span>
-              <ChevronRight size={18} className="text-slate-400" />
+            <div className="settings-grid-copy">
+              <span>Check for Updates</span>
+              <small>{version ? `Google Play · v${version}` : 'Google Play update check'}</small>
             </div>
+            <ChevronRight size={17} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/settings/about')}
+            className="settings-grid-link"
+          >
+            <div className="settings-grid-icon bg-teal-50 text-primary">
+              <Info size={18} />
+            </div>
+            <div className="settings-grid-copy">
+              <span>About Us</span>
+              <small>App features &amp; developer</small>
+            </div>
+            <ChevronRight size={17} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/settings/privacy')}
+            className="settings-grid-link"
+          >
+            <div className="settings-grid-icon bg-emerald-50 text-emerald-600">
+              <ShieldCheck size={18} />
+            </div>
+            <div className="settings-grid-copy">
+              <span>Privacy Policy</span>
+              <small>Data, storage &amp; services</small>
+            </div>
+            <ChevronRight size={17} />
           </button>
         </div>
-      </section>
 
-      {/* Section 4: Storage & Security Summary */}
-      <section className="mb-6">
-        <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-2 mb-2">
-          Storage &amp; Privacy Architecture
-        </h3>
-        <div className="bg-white rounded-3xl border border-teal-900/5 shadow-xs p-4 space-y-3">
+        <MonetizationSettings />
+
+        <h3 className="settings-section-label">Storage &amp; Privacy</h3>
+        <div className="settings-unified-card settings-storage-card">
           <div className="flex items-center justify-between text-xs">
             <span className="flex items-center gap-2 text-slate-600 font-medium">
               <HardDrive size={16} className="text-primary" />
@@ -310,15 +227,14 @@ export function SettingsScreen() {
           </div>
 
           <div className="p-3 bg-teal-50/60 rounded-2xl text-[11px] text-slate-600 leading-relaxed border border-teal-100/50">
-            Docora does not request full device storage permissions. Only documents explicitly picked or opened by you are kept in your private app sandbox.
+            Decora Docs Reader does not request full device storage permissions. Documents you import or open are stored in the app's private storage.
           </div>
         </div>
-      </section>
 
       </div>
       {/* Footer copyright */}
       <div className="text-center text-[11px] text-slate-400 py-2">
-        <p>Docora • by Apexora Technologies</p>
+        <p>Decora Docs Reader • by Apexora Technologies</p>
       </div>
 
       {/* Rating & Review Dialog */}
@@ -326,11 +242,11 @@ export function SettingsScreen() {
         isOpen={isRatingModalOpen}
         onClose={() => setIsRatingModalOpen(false)}
         position="center"
-        title="Enjoying Docora?"
+        title="Enjoying Decora Docs Reader?"
       >
         <div className="text-center pt-1 pb-2">
           <p className="text-xs text-slate-600 mb-4">
-            Your feedback helps us keep Docora 100% free, offline, and continuously improved.
+            Your feedback helps Apexora Technologies improve Decora Docs Reader.
           </p>
 
           {/* Star selector */}
