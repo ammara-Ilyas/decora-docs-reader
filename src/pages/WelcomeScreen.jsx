@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useDocuments } from '../context/DocumentContext';
 import { DecoraLogo } from '../components/DecoraLogo';
+import onboardingImage from '../assets/onboarding-workflow.svg';
 
 export function WelcomeScreen() {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ export function WelcomeScreen() {
         </header>
 
         <div className="visual-stage" aria-hidden="true">
-          <img className="reader-image" src="/Modern Office Document Workflow.png" alt="" />
+          <img className="reader-image" src={onboardingImage} alt="" />
         </div>
 
         <footer className="welcome-footer">

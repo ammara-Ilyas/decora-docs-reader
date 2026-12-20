@@ -1,18 +1,26 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, PlusCircle } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { DocumentCard } from '../components/DocumentCard';
+import { DocumentSortBar } from '../components/DocumentSortBar';
+import { HeaderQuickActions } from '../components/HeaderQuickActions';
 import { EmptyState } from '../components/EmptyState';
 import { PageContainer } from '../components/PageContainer';
 import { useDocuments } from '../context/DocumentContext';
+import { sortDocumentList, useDocumentViewMode } from '../hooks/useDocumentViewMode';
 
 export function RecentsScreen() {
   const navigate = useNavigate();
-  const { recentlyOpened, recentlyAdded } = useDocuments();
+  const { recentlyOpened, recentlyAdded, importDocuments } = useDocuments();
   const [activeTab, setActiveTab] = useState('opened'); // 'opened' | 'added'
+  const [sortBy, setSortBy] = useState('recent');
+  const [viewMode, handleViewModeChange] = useDocumentViewMode();
 
-  const currentList = activeTab === 'opened' ? recentlyOpened : recentlyAdded;
+  const currentList = useMemo(() => {
+    const baseList = activeTab === 'opened' ? recentlyOpened : recentlyAdded;
+    const recentField = activeTab === 'opened' ? 'lastOpenedAt' : 'createdAt';
+    return sortDocumentList(baseList, sortBy, recentField);
+  }, [activeTab, recentlyOpened, recentlyAdded, sortBy]);
 
   return (
     <PageContainer hasBottomNav={true} className="reference-page px-4">
@@ -22,6 +30,17 @@ export function RecentsScreen() {
         subtitle="Quick access to your activity history"
         showBack={true}
         onBack={() => navigate('/home')}
+        rightActions={
+          <HeaderQuickActions
+            onSearch={() =>
+              navigate('/search?category=all', {
+                state: { category: 'all', from: '/recents' },
+              })
+            }
+            onImport={importDocuments}
+            searchLabel="Search recent documents"
+          />
+        }
       />
 
       {/* Tabs */}
@@ -51,8 +70,16 @@ export function RecentsScreen() {
         </button>
       </div>
 
+      {/* Sort & Grid/List Controls */}
+      <DocumentSortBar
+        sortBy={sortBy}
+        onSortChange={setSortBy}
+        viewMode={viewMode}
+        onViewModeChange={handleViewModeChange}
+      />
+
       {/* Document List or Empty State */}
-      <div className="mt-4">
+      <div className="mt-1">
         {currentList.length === 0 ? (
           <EmptyState
             type="recents"
@@ -70,9 +97,9 @@ export function RecentsScreen() {
             onAction={() => navigate('/categories/all')}
           />
         ) : (
-          <div className="document-list space-y-2.5 pb-4">
+          <div className={`document-list pb-4 ${viewMode === 'grid' ? 'document-grid-view' : 'document-list-view'}`}>
             {currentList.map((doc) => (
-              <DocumentCard key={doc.id} doc={doc} />
+              <DocumentCard key={doc.id} doc={doc} layout={viewMode} />
             ))}
           </div>
         )}

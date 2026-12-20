@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { ArrowLeft, ChevronLeft, ChevronRight, Info, MoreVertical, RotateCw, Search, Share2, Star, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { DocumentIcon } from '../components/DocumentIcon';
 import { PdfContinuousViewer } from '../components/PdfContinuousViewer';
@@ -41,17 +42,40 @@ export function DocumentViewerScreen() {
 
   useEffect(() => {
     if (!doc) return;
+    let active = true;
+    let objectUrl = null;
+
+    const resolveFallbackUrl = () => {
+      const raw = doc.path || doc.uri || '';
+      if (raw && (Capacitor.isNativePlatform() || raw.startsWith('file://'))) {
+        return Capacitor.convertFileSrc(raw);
+      }
+      return doc.uri || doc.path || '';
+    };
+
     if (doc.isImported && doc.id) {
       fileStorageService.getFileUrl(doc.id).then((url) => {
+        if (!active) {
+          if (url && url.startsWith('blob:')) URL.revokeObjectURL(url);
+          return;
+        }
         if (url) {
+          objectUrl = url;
           setFileUrl(url);
         } else {
-          setFileUrl(doc.uri || doc.path || '');
+          setFileUrl(resolveFallbackUrl());
         }
       });
     } else {
-      setFileUrl(doc.uri || doc.path || '');
+      setFileUrl(resolveFallbackUrl());
     }
+
+    return () => {
+      active = false;
+      if (objectUrl && objectUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
   }, [doc]);
 
   if (!doc) return null;
@@ -67,7 +91,7 @@ export function DocumentViewerScreen() {
     (fileUrl?.startsWith('/documents/') || fileUrl?.startsWith('blob:') || fileUrl?.startsWith('http'));
 
   const isRealImage =
-    (doc.type === 'image' || ['jpg', 'jpeg', 'png', 'webp'].includes(doc.format?.toLowerCase())) &&
+    (doc.type === 'image' || ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(doc.format?.toLowerCase())) &&
     (fileUrl?.startsWith('/documents/') || fileUrl?.startsWith('blob:') || fileUrl?.startsWith('http'));
 
   const isRealWord =

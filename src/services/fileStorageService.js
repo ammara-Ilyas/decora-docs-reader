@@ -70,4 +70,21 @@ export const fileStorageService = {
     if (!file) return null;
     return URL.createObjectURL(file);
   },
+
+  async deleteFile(id) {
+    if (!id) return;
+    memoryCache.delete(id);
+    try {
+      const db = await openDatabase();
+      if (!db) return;
+      await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (e) {
+      console.warn('fileStorageService.deleteFile error:', e);
+    }
+  },
 };

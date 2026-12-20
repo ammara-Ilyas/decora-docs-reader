@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { CATEGORIES } from '../utils/mockDocuments';
 import { documentDatabaseService } from '../services/documentDatabaseService';
 import { documentImportService } from '../services/documentImportService';
@@ -31,15 +31,130 @@ export function DocumentProvider({ children }) {
   // Incoming document auto-view trigger
   const [pendingViewerDocId, setPendingViewerDocId] = useState(null);
 
+  // Drag & Drop and Import Progress / Feedback state
+  const [dragState, setDragState] = useState({
+    active: false,
+    supported: true,
+    source: null,
+    itemCount: 0,
+  });
+
+  const [importState, setImportState] = useState({
+    isImporting: false,
+    message: '',
+    progressCount: 0,
+    totalCount: 0,
+    feedback: null,
+  });
+
   // Toast notification state
   const [toastMessage, setToastMessage] = useState(null);
+  const toastTimerRef = useRef(null);
+  const feedbackTimerRef = useRef(null);
 
   const showToast = useCallback((message) => {
+    if (!message) return;
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
     setToastMessage(message);
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setToastMessage((current) => (current === message ? null : current));
-    }, 2800);
+    }, 3200);
   }, []);
+
+  const clearImportFeedback = useCallback(() => {
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+    }
+    setImportState((prev) => ({ ...prev, feedback: null }));
+  }, []);
+
+  const applyImportOutcome = useCallback(
+    ({ documents: importedDocs = [], duplicates = [], errors = [] }) => {
+      if (importedDocs.length > 0) {
+        setDocuments((prev) => {
+          const existingIds = new Set(importedDocs.map((d) => d.id));
+          const filtered = prev.filter((d) => !existingIds.has(d.id));
+          return [...importedDocs, ...filtered];
+        });
+      }
+
+      let feedback = null;
+      const notes = [];
+      if (duplicates.length > 0) {
+        notes.push(
+          duplicates.length === 1
+            ? `Skipped duplicate "${duplicates[0]}"`
+            : `Skipped ${duplicates.length} duplicate files`
+        );
+      }
+      if (errors.length > 0) {
+        notes.push(errors[0]);
+      }
+
+      if (importedDocs.length > 0) {
+        const title =
+          importedDocs.length === 1
+            ? `Imported "${importedDocs[0].name}"`
+            : `Successfully imported ${importedDocs.length} documents`;
+        feedback = {
+          type: errors.length > 0 ? 'info' : 'success',
+          title,
+          detail: notes.join(' · '),
+          timestamp: Date.now(),
+        };
+        showToast(notes.length > 0 ? `${title} (${notes[0]})` : title);
+      } else if (errors.length > 0) {
+        const title = errors[0];
+        const detail =
+          errors.length > 1
+            ? `${errors.length} files could not be imported.`
+            : duplicates.length > 0
+            ? notes[0]
+            : 'Supported: PDF, Word, Excel, PowerPoint, and images.';
+        feedback = {
+          type: 'error',
+          title,
+          detail,
+          timestamp: Date.now(),
+        };
+        showToast(title);
+      } else if (duplicates.length > 0) {
+        const title =
+          duplicates.length === 1
+            ? `"${duplicates[0]}" is already in Docora`
+            : `All ${duplicates.length} files are already in Docora`;
+        feedback = {
+          type: 'info',
+          title,
+          detail: 'Duplicate imports are skipped automatically.',
+          timestamp: Date.now(),
+        };
+        showToast(title);
+      }
+
+      setImportState({
+        isImporting: false,
+        message: '',
+        progressCount: 0,
+        totalCount: 0,
+        feedback,
+      });
+
+      if (feedback) {
+        if (feedbackTimerRef.current) {
+          clearTimeout(feedbackTimerRef.current);
+        }
+        feedbackTimerRef.current = setTimeout(() => {
+          setImportState((prev) =>
+            prev.feedback?.timestamp === feedback.timestamp ? { ...prev, feedback: null } : prev
+          );
+        }, 5500);
+      }
+    },
+    [showToast]
+  );
 
   // 1. Initial Database Load
   useEffect(() => {
@@ -56,58 +171,99 @@ export function DocumentProvider({ children }) {
     loadDatabase();
   }, []);
 
-  // 2. Cold-start incoming document check (e.g. user clicked document in Android File Manager while app was closed)
+  // 2. Cold-start incoming document check (ACTION_VIEW, ACTION_SEND, ACTION_SEND_MULTIPLE)
   useEffect(() => {
     async function checkColdStart() {
       try {
-        const launchDoc = await documentImportService.checkLaunchDocument();
-        if (launchDoc) {
-          setDocuments((prev) => {
-            const exists = prev.some((d) => d.id === launchDoc.id);
-            return exists ? prev : [launchDoc, ...prev];
-          });
-          showToast(`Saved in Decora Docs Reader: ${launchDoc.name}`);
-          setPendingViewerDocId(launchDoc.id);
+        const outcome = await documentImportService.checkLaunchDocuments();
+        if (outcome.documents.length > 0 || outcome.duplicates.length > 0 || outcome.errors.length > 0) {
+          applyImportOutcome(outcome);
+          if (outcome.documents.length === 1) {
+            setPendingViewerDocId(outcome.documents[0].id);
+          }
         }
       } catch (err) {
         console.warn('Cold start check failed', err);
       }
     }
     checkColdStart();
-  }, [showToast]);
+  }, [applyImportOutcome]);
 
-  // 3. Background / Warm-start incoming document listener (via onNewIntent from Android)
+  // 3. Native listeners for Incoming Intents & Cross-App Drag-and-Drop
   useEffect(() => {
-    let listenerHandle = null;
+    const handles = [];
 
-    async function registerIncomingListener() {
+    async function registerNativeListeners() {
       try {
-        listenerHandle = await DocumentBridge.addListener('incomingDocument', async (docData) => {
-          if (!docData) return;
-          console.info('Native intent document received:', docData.name);
-          const saved = await documentImportService.processIncomingDocument(docData);
-          if (saved) {
-            setDocuments((prev) => {
-              const filtered = prev.filter((d) => d.id !== saved.id);
-              return [saved, ...filtered];
-            });
-            showToast(`Saved in Decora Docs Reader: ${saved.name}`);
-            setPendingViewerDocId(saved.id);
+        const incomingHandle = await DocumentBridge.addListener('incomingDocuments', async (payload) => {
+          if (!payload) return;
+          const rawDocs = Array.isArray(payload.documents) ? payload.documents : [];
+          const rawErrors = Array.isArray(payload.errors) ? payload.errors : [];
+          const outcome = await documentImportService.processIncomingDocuments(rawDocs, rawErrors);
+          applyImportOutcome(outcome);
+          if (outcome.documents.length === 1) {
+            setPendingViewerDocId(outcome.documents[0].id);
           }
         });
-      } catch (err) {
-        console.info('DocumentBridge incomingDocument listener registration skipped (web mode).');
+        handles.push(incomingHandle);
+
+        const dragStateHandle = await DocumentBridge.addListener('dragStateChange', (payload) => {
+          if (!payload) return;
+          const phase = payload.phase;
+          if (phase === 'started' || phase === 'entered') {
+            setDragState({
+              active: true,
+              supported: payload.supported !== false,
+              source: 'native',
+              itemCount: payload.itemCount || 0,
+            });
+          } else if (phase === 'importing') {
+            setDragState({ active: false, supported: true, source: null, itemCount: 0 });
+            setImportState((prev) => ({
+              ...prev,
+              isImporting: true,
+              message:
+                payload.itemCount > 1
+                  ? `Importing ${payload.itemCount} dropped files...`
+                  : 'Importing dropped document...',
+              progressCount: 0,
+              totalCount: payload.itemCount || 1,
+            }));
+          } else if (phase === 'exited' || phase === 'ended') {
+            setDragState((prev) =>
+              prev.source === 'native' ? { active: false, supported: true, source: null, itemCount: 0 } : prev
+            );
+          }
+        });
+        handles.push(dragStateHandle);
+
+        const dragDropHandle = await DocumentBridge.addListener('dragDropResult', async (payload) => {
+          setDragState({ active: false, supported: true, source: null, itemCount: 0 });
+          if (!payload) {
+            setImportState((prev) => ({ ...prev, isImporting: false }));
+            return;
+          }
+          const rawDocs = Array.isArray(payload.documents) ? payload.documents : [];
+          const rawErrors = Array.isArray(payload.errors) ? payload.errors : [];
+          const outcome = await documentImportService.processIncomingDocuments(rawDocs, rawErrors);
+          applyImportOutcome(outcome);
+        });
+        handles.push(dragDropHandle);
+      } catch {
+        console.info('DocumentBridge native listeners skipped (web mode).');
       }
     }
 
-    registerIncomingListener();
+    registerNativeListeners();
 
     return () => {
-      if (listenerHandle && typeof listenerHandle.remove === 'function') {
-        listenerHandle.remove();
-      }
+      handles.forEach((handle) => {
+        if (handle && typeof handle.remove === 'function') {
+          handle.remove();
+        }
+      });
     };
-  }, [showToast]);
+  }, [applyImportOutcome]);
 
   const completeWelcome = () => {
     setHasCompletedWelcome(true);
@@ -150,29 +306,70 @@ export function DocumentProvider({ children }) {
 
   // Import documents via Android Storage Access Framework picker
   const importDocuments = async () => {
+    setImportState((prev) => ({
+      ...prev,
+      isImporting: true,
+      message: 'Selecting files...',
+      progressCount: 0,
+      totalCount: 0,
+    }));
+
     try {
       const result = await documentImportService.importFromNativePicker();
-      if (result.success && result.count > 0) {
-        setDocuments((prev) => {
-          const newDocs = result.documents;
-          const existingIds = new Set(newDocs.map((d) => d.id));
-          const filtered = prev.filter((d) => !existingIds.has(d.id));
-          return [...newDocs, ...filtered];
-        });
-        showToast(
-          result.count === 1
-            ? `Imported "${result.documents[0].name}"`
-            : `Successfully imported ${result.count} documents`
-        );
-        return result.documents;
-      } else if (!result.cancelled && result.error) {
-        showToast('Import error: ' + result.error);
+      if (result.cancelled) {
+        setImportState((prev) => ({ ...prev, isImporting: false, message: '' }));
+        return [];
       }
+      applyImportOutcome(result);
+      return result.documents;
     } catch (err) {
-      showToast('Import cancelled or failed');
+      applyImportOutcome({
+        documents: [],
+        duplicates: [],
+        errors: [err?.message || 'Import cancelled or failed'],
+      });
     }
     return [];
   };
+
+  // Import files dropped via HTML5 drag & drop
+  const importDroppedFiles = useCallback(
+    async (fileList) => {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return [];
+
+      setDragState({ active: false, supported: true, source: null, itemCount: 0 });
+      setImportState((prev) => ({
+        ...prev,
+        isImporting: true,
+        message: files.length === 1 ? `Importing "${files[0].name}"...` : `Importing ${files.length} files...`,
+        progressCount: 0,
+        totalCount: files.length,
+      }));
+
+      try {
+        const result = await documentImportService.importFromWebFiles(files, ({ current, total, fileName }) => {
+          setImportState((prev) => ({
+            ...prev,
+            isImporting: true,
+            message: total > 1 ? `Importing ${current} of ${total}: ${fileName}` : `Importing "${fileName}"...`,
+            progressCount: current,
+            totalCount: total,
+          }));
+        });
+        applyImportOutcome(result);
+        return result.documents;
+      } catch (err) {
+        applyImportOutcome({
+          documents: [],
+          duplicates: [],
+          errors: [err?.message || 'Failed to import dropped files'],
+        });
+        return [];
+      }
+    },
+    [applyImportOutcome]
+  );
 
   // Actions
   const toggleFavorite = async (docId) => {
@@ -187,9 +384,7 @@ export function DocumentProvider({ children }) {
     if (!newName || !newName.trim()) return;
     const updated = await documentDatabaseService.renameDocument(docId, newName);
     if (updated) {
-      setDocuments((prev) =>
-        prev.map((doc) => (doc.id === docId ? updated : doc))
-      );
+      setDocuments((prev) => prev.map((doc) => (doc.id === docId ? updated : doc)));
       showToast('File renamed successfully');
     }
     closeAllModals();
@@ -276,7 +471,6 @@ export function DocumentProvider({ children }) {
     setPendingViewerDocId(null);
   };
 
-  // Check if any modal is currently visible
   const hasOpenModal =
     isActionMenuOpen ||
     isInfoModalOpen ||
@@ -303,6 +497,10 @@ export function DocumentProvider({ children }) {
     hasOpenModal,
     toastMessage,
     showToast,
+    dragState,
+    setDragState,
+    importState,
+    clearImportFeedback,
     toggleFavorite,
     renameDocument,
     deleteDocument,
@@ -314,6 +512,7 @@ export function DocumentProvider({ children }) {
     openDeleteModal,
     closeAllModals,
     importDocuments,
+    importDroppedFiles,
     pendingViewerDocId,
     clearPendingViewer,
   };

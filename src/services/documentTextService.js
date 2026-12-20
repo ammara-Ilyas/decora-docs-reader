@@ -3,6 +3,7 @@ import pdfWorker from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import * as XLSX from 'xlsx';
 import mammoth from 'mammoth';
 import JSZip from 'jszip';
+import { Capacitor } from '@capacitor/core';
 import { fileStorageService } from './fileStorageService';
 
 pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
@@ -16,8 +17,12 @@ export async function extractDocumentText(doc) {
   let buffer;
   if (blob) buffer = await blob.arrayBuffer();
   else {
-    const url = doc.uri || doc.path;
-    if (!url) return [];
+    const raw = doc.path || doc.uri;
+    if (!raw) return [];
+    const url =
+      Capacitor.isNativePlatform() || raw.startsWith('file://')
+        ? Capacitor.convertFileSrc(raw)
+        : raw;
     const response = await fetch(url);
     if (!response.ok) throw new Error('Could not read document');
     buffer = await response.arrayBuffer();

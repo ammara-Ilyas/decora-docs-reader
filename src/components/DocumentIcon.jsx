@@ -25,7 +25,9 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
       case 'image':
       case 'jpg':
       case 'jpeg':
-      case 'png': return 'IMG';
+      case 'png':
+      case 'webp':
+      case 'gif': return 'IMG';
       default: return 'FILE';
     }
   };
@@ -70,6 +72,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
       case 'jpg':
       case 'jpeg':
       case 'png':
+      case 'webp':
+      case 'gif':
         return {
           bg: 'bg-blue-50 text-blue-700 border border-blue-100',
           badge: 'bg-blue-600 text-white',
@@ -104,6 +108,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
     jpg: 'bg-blue-400',
     jpeg: 'bg-blue-400',
     png: 'bg-blue-400',
+    webp: 'bg-blue-400',
+    gif: 'bg-blue-400',
   };
 
   const sizeClasses = {

@@ -70,7 +70,7 @@
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
             </intent-filter>
 
-            <!-- File Association: Images (JPG, JPEG, PNG, WEBP) -->
+            <!-- File Association: Images (JPG, JPEG, PNG, WEBP, GIF) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -80,6 +80,7 @@
                 <data android:mimeType="image/jpeg" />
                 <data android:mimeType="image/png" />
                 <data android:mimeType="image/webp" />
+                <data android:mimeType="image/gif" />
             </intent-filter>
 
             <!-- Fallback Intent filter for File Managers matching supported extensions -->
@@ -101,6 +102,7 @@
                 <data android:pathPattern=".*\\.jpeg" />
                 <data android:pathPattern=".*\\.png" />
                 <data android:pathPattern=".*\\.webp" />
+                <data android:pathPattern=".*\\.gif" />
                 <data android:mimeType="*/*" />
             </intent-filter>
 
@@ -118,6 +120,8 @@
                 <data android:mimeType="image/jpeg" />
                 <data android:mimeType="image/png" />
                 <data android:mimeType="image/webp" />
+                <data android:mimeType="image/gif" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
 
             <!-- Multi-File Incoming Share Support (ACTION_SEND_MULTIPLE) -->
@@ -130,10 +134,14 @@
                 <data android:mimeType="application/vnd.ms-excel" />
                 <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
                 <data android:mimeType="application/vnd.ms-powerpoint" />
-                <data:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
                 <data android:mimeType="image/jpeg" />
                 <data android:mimeType="image/png" />
                 <data android:mimeType="image/webp" />
+                <data android:mimeType="image/gif" />
+                <data android:mimeType="application/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="*/*" />
             </intent-filter>
 
         </activity>

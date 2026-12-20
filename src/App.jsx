@@ -30,6 +30,7 @@ import { RenameModal } from './components/RenameModal';
 import { FileInfoModal } from './components/FileInfoModal';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { Toast } from './components/Toast';
+import { GlobalDragOverlay } from './components/GlobalDragOverlay';
 import { AdsProvider } from './context/AdsContext';
 import { AdsController } from './components/AdsController';
 
@@ -145,6 +146,9 @@ function AppLayout() {
         cancelLabel="Stay"
         isDestructive={false}
       />
+
+      {/* Global Drag & Drop Overlay & Import Progress */}
+      <GlobalDragOverlay />
 
       {/* Toast Notification */}
       <Toast />

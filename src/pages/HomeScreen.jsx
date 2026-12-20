@@ -18,6 +18,7 @@ import { DocumentIcon } from '../components/DocumentIcon';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
 import { EmptyState } from '../components/EmptyState';
 import { PageContainer } from '../components/PageContainer';
+import { HomeDropZone } from '../components/HomeDropZone';
 import { useDocuments } from '../context/DocumentContext';
 import { NativeAdSlot } from '../components/NativeAdSlot';
 import { useAds } from '../context/AdsContext';
@@ -137,6 +138,8 @@ export function HomeScreen() {
           <small className="home-stat-label">Opened</small>
         </div>
       </section>
+
+      <HomeDropZone />
 
       {!owned && (
         <div className="home-upgrade w-full rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">

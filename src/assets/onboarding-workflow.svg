@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" fill="none">
+  <defs>
+    <linearGradient id="device" x1="258" y1="70" x2="510" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243B70"/>
+      <stop offset="1" stop-color="#101B33"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#72E1D2"/>
+      <stop offset="1" stop-color="#159A9A"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FF8A83"/>
+      <stop offset="1" stop-color="#E54855"/>
+    </linearGradient>
+    <linearGradient id="page" x1="280" y1="126" x2="474" y2="454" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1F6FF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 252 -304 0 380 295)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BFDBFE" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#DBEAFE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="150" y="450" width="460" height="120" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#203B70" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="380" cy="302" rx="300" ry="244" fill="url(#glow)"/>
+  <ellipse cx="380" cy="508" rx="194" ry="22" fill="#193A72" fill-opacity=".12" filter="url(#shadow)"/>
+  <circle cx="380" cy="294" r="218" stroke="#7CB5F7" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 10"/>
+  <circle cx="380" cy="294" r="185" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+
+  <g transform="rotate(-9 139 234)" filter="url(#cardShadow)">
+    <rect x="70" y="167" width="138" height="132" rx="22" fill="#fff"/>
+    <rect x="88" y="185" width="46" height="52" rx="12" fill="url(#blue)"/>
+    <path d="M101 198h17v24h-17z" fill="#fff" fill-opacity=".96"/>
+    <path d="M105 204h9m-9 5h9m-9 5h6" stroke="#4382D7" stroke-width="2" stroke-linecap="round"/>
+    <text x="145" y="207" fill="#203B70" font-family="Arial,sans-serif" font-size="12" font-weight="700">DOCX</text>
+    <path d="M145 218h42m-42 9h30" stroke="#A8B8D0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M91 263h76" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M91 279h54" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g transform="rotate(8 623 194)" filter="url(#cardShadow)">
+    <rect x="553" y="128" width="138" height="132" rx="22" fill="#fff"/>
+    <rect x="571" y="146" width="46" height="52" rx="12" fill="url(#coral)"/>
+    <path d="M594 157c-5 13-9 26-15 33m15-33c1 12 6 22 13 27m-26-6c8-7 18-10 27-9m-20 1c-4 8-2 12 2 11 4-2 8-10 10-19 2-9 1-13-2-12-5 2-10 17-11 25-1 6 3 8 8 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="628" y="169" fill="#203B70" font-family="Arial,sans-serif" font-size="12" font-weight="700">PDF</text>
+    <path d="M628 180h42m-42 9h30" stroke="#A8B8D0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M574 224h76" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M574 240h54" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g transform="rotate(8 612 408)" filter="url(#cardShadow)">
+    <rect x="548" y="345" width="132" height="122" rx="21" fill="#fff"/>
+    <rect x="566" y="363" width="44" height="48" rx="11" fill="url(#teal)"/>
+    <path d="M575 374h26v26h-26z" stroke="#fff" stroke-width="2"/>
+    <path d="M575 382h26m-26 8h26m-18-16v26m9-26v26" stroke="#fff" stroke-width="1.5"/>
+    <text x="621" y="383" fill="#203B70" font-family="Arial,sans-serif" font-size="12" font-weight="700">XLSX</text>
+    <path d="M621 394h38m-38 9h27" stroke="#A8B8D0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M569 431h74" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M569 447h51" stroke="#D8E3F2" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="244" y="54" width="272" height="454" rx="34" fill="url(#device)"/>
+    <rect x="255" y="65" width="250" height="432" rx="27" fill="#F7FAFF"/>
+    <rect x="343" y="74" width="74" height="8" rx="4" fill="#C5D2E5"/>
+    <circle cx="430" cy="78" r="4" fill="#C5D2E5"/>
+    <rect x="270" y="100" width="220" height="46" rx="14" fill="#fff"/>
+    <rect x="282" y="111" width="24" height="24" rx="8" fill="#E8F1FF"/>
+    <path d="M289 117h10v13h-10z" stroke="#3876D7" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M292 121h5m-5 3h5m-5 3h4" stroke="#3876D7" stroke-width="1.3" stroke-linecap="round"/>
+    <text x="315" y="119" fill="#19315E" font-family="Arial,sans-serif" font-size="10" font-weight="700">DECORA DOCS</text>
+    <text x="315" y="133" fill="#8292AB" font-family="Arial,sans-serif" font-size="8">Your files, in one place</text>
+    <circle cx="470" cy="123" r="10" fill="#F0F5FC"/>
+    <path d="M467 123h6m-3-3v6" stroke="#52719F" stroke-width="1.5" stroke-linecap="round"/>
+
+    <rect x="270" y="158" width="220" height="300" rx="14" fill="url(#page)" stroke="#E4EBF5"/>
+    <rect x="289" y="176" width="39" height="7" rx="3.5" fill="#E54855"/>
+    <text x="289" y="207" fill="#19315E" font-family="Arial,sans-serif" font-size="16" font-weight="700">Project overview</text>
+    <text x="289" y="224" fill="#7890B2" font-family="Arial,sans-serif" font-size="9">A clear view of every document</text>
+    <rect x="289" y="240" width="182" height="82" rx="10" fill="#EAF2FF"/>
+    <path d="M302 301l30-28 23 19 24-34 34 43" stroke="#4E8DE2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="332" cy="273" r="5" fill="#fff" stroke="#4E8DE2" stroke-width="3"/>
+    <circle cx="379" cy="258" r="5" fill="#fff" stroke="#4E8DE2" stroke-width="3"/>
+    <text x="289" y="345" fill="#29436D" font-family="Arial,sans-serif" font-size="9" font-weight="700">Everything organized</text>
+    <path d="M289 357h172m-172 11h154m-154 11h164m-164 11h121" stroke="#CFD9E8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="289" y="411" width="54" height="25" rx="8" fill="#E7F7F5"/>
+    <text x="301" y="427" fill="#168A83" font-family="Arial,sans-serif" font-size="8" font-weight="700">SAVED</text>
+    <rect x="350" y="411" width="60" height="25" rx="8" fill="#EEF3FC"/>
+    <text x="362" y="427" fill="#4B6590" font-family="Arial,sans-serif" font-size="8" font-weight="700">12 PAGES</text>
+    <rect x="270" y="464" width="220" height="22" fill="#EEF4FD"/>
+    <circle cx="380" cy="475" r="3" fill="#91A5C3"/>
+  </g>
+
+  <circle cx="220" cy="344" r="7" fill="#72E1D2"/>
+  <circle cx="536" cy="295" r="6" fill="#60A5FA"/>
+  <path d="M206 105l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10zm338 206l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z" fill="#fff"/>
+  <circle cx="226" cy="431" r="4" fill="#F6B84A"/>
+  <circle cx="533" cy="115" r="4" fill="#F6B84A"/>
+</svg>
