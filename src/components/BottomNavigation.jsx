@@ -13,10 +13,10 @@ export function BottomNavigation() {
 
   return (
     <nav
-      className="app-navigation fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-teal-900/10 pb-safe shadow-float transition-all"
+      className="app-navigation fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-blue-900/10 pb-safe shadow-float transition-all"
       aria-label="Main navigation"
     >
-      <div className="app-navigation-items flex items-center justify-around h-16 max-w-lg mx-auto px-2">
+      <div className="app-navigation-items grid grid-cols-5 items-center h-[62px] max-w-lg mx-auto px-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -25,9 +25,9 @@ export function BottomNavigation() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `app-navigation-link flex flex-col items-center justify-center flex-1 py-1 rounded-2xl transition-all duration-200 active:scale-95 ${
+                `app-navigation-link flex flex-col items-center justify-center min-w-0 py-1 rounded-2xl transition-all duration-200 active:scale-95 ${
                   isActive
-                    ? 'text-primary font-bold'
+                    ? 'text-blue-700 font-bold'
                     : 'text-slate-400 hover:text-slate-600 font-medium'
                 }`
               }
@@ -35,17 +35,19 @@ export function BottomNavigation() {
               {({ isActive }) => (
                 <>
                   <div
-                    className={`px-3.5 py-1 rounded-full transition-all duration-200 ${
-                      isActive ? 'bg-primary-surface text-primary' : 'bg-transparent'
+                    className={`app-navigation-pill flex items-center justify-center w-11 h-7 rounded-full transition-all duration-200 ${
+                      isActive ? 'text-white' : 'bg-transparent'
                     }`}
                   >
                     <Icon
-                      size={20}
-                      strokeWidth={isActive ? 2.5 : 2}
-                      className={isActive && item.label === 'Favorites' ? 'fill-primary' : ''}
+                      size={19}
+                      strokeWidth={isActive ? 2.4 : 2}
+                      className={isActive && item.label === 'Favorites' ? 'fill-current' : ''}
                     />
                   </div>
-                  <span className="text-[11px] mt-0.5 tracking-tight">{item.label}</span>
+                  <span className="app-navigation-label text-[10.5px] leading-tight mt-0.5 tracking-tight truncate max-w-full">
+                    {item.label}
+                  </span>
                 </>
               )}
             </NavLink>

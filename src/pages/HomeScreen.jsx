@@ -62,80 +62,98 @@ export function HomeScreen() {
   return (
     <PageContainer hasBottomNav className="home-reference-page px-4 pt-safe">
       <header className="home-reference-header">
-        <div>
+        <div className="home-header-brand">
           <p>All Your Documents, One Place</p>
           <h1>Docora</h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="home-header-actions" role="toolbar" aria-label="Quick actions">
           <button
             type="button"
             aria-label="Import documents"
             onClick={importDocuments}
-            className="home-round-action text-primary"
+            className="home-round-action"
             title="Import Documents"
           >
-            <FolderPlus size={19} strokeWidth={2} />
+            <FolderPlus size={18} strokeWidth={2.1} />
           </button>
           <button
             type="button"
             aria-label="Open documents"
             onClick={() => navigate('/categories/all')}
-            className="home-round-action text-primary"
+            className="home-round-action"
             title="All Documents"
           >
-            <FileText size={19} strokeWidth={2} />
+            <FileText size={18} strokeWidth={2.1} />
           </button>
           <button
             type="button"
             aria-label="Open settings"
             onClick={() => navigate('/settings')}
-            className="home-round-action text-primary"
+            className="home-round-action"
             title="Settings"
           >
-            <Settings size={19} strokeWidth={2} />
+            <Settings size={18} strokeWidth={2.1} />
           </button>
         </div>
       </header>
 
-      <button type="button" onClick={() => navigate('/search')} className="home-search" aria-label="Search documents">
-        <Search size={17} />
+      <button
+        type="button"
+        onClick={() =>
+          navigate('/search?category=all', {
+            state: { category: 'all', from: '/home' },
+          })
+        }
+        className="home-search"
+        aria-label="Search documents"
+      >
+        <Search size={17} strokeWidth={2.2} />
         <span>Search your documents...</span>
       </button>
 
       <section className="home-stats" aria-label="Document statistics">
         <div className="home-stat-card">
-          <span className="home-stat-icon"><FolderOpen size={17} /></span>
-          <span><strong>{categories.find(({ type }) => type === 'all')?.count ?? 0}</strong><small>Documents</small></span>
+          <div className="home-stat-top">
+            <strong className="home-stat-value">{categories.find(({ type }) => type === 'all')?.count ?? 0}</strong>
+            <span className="home-stat-icon"><FolderOpen size={15} strokeWidth={2.2} /></span>
+          </div>
+          <small className="home-stat-label">Documents</small>
         </div>
         <div className="home-stat-card">
-          <span className="home-stat-icon"><Star size={17} /></span>
-          <span><strong>{favorites.length}</strong><small>Favorites</small></span>
+          <div className="home-stat-top">
+            <strong className="home-stat-value">{favorites.length}</strong>
+            <span className="home-stat-icon"><Star size={15} strokeWidth={2.2} /></span>
+          </div>
+          <small className="home-stat-label">Favorites</small>
         </div>
         <div className="home-stat-card">
-          <span className="home-stat-icon"><Clock size={17} /></span>
-          <span><strong>{recentlyOpened.length}</strong><small>Opened</small></span>
+          <div className="home-stat-top">
+            <strong className="home-stat-value">{recentlyOpened.length}</strong>
+            <span className="home-stat-icon"><Clock size={15} strokeWidth={2.2} /></span>
+          </div>
+          <small className="home-stat-label">Opened</small>
         </div>
       </section>
 
       {!owned && (
-        <div className="home-upgrade mt-3 w-full rounded-2xl border border-teal-200/80 bg-white p-3 shadow-sm">
+        <div className="home-upgrade w-full rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
           <button
             type="button"
             onClick={() => navigate('/settings')}
-            className="w-full flex items-center gap-3 rounded-xl text-left transition-colors active:bg-teal-50"
+            className="w-full flex items-center gap-3 rounded-xl text-left transition-colors active:bg-blue-50"
             aria-label="Upgrade to remove ads, open settings"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-primary"><Sparkles size={20} /></span>
-            <span className="min-w-0 flex-1"><strong className="block text-sm font-bold text-slate-800">Enjoy Docora without ads</strong><span className="block text-xs text-slate-500 mt-0.5">Explore your ad-free options</span></span>
-            <span className="text-xs font-bold text-primary">Upgrade</span><ChevronRight size={18} className="shrink-0 text-primary" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Sparkles size={18} /></span>
+            <span className="min-w-0 flex-1"><strong className="block text-[13px] font-bold text-slate-800 leading-tight">Enjoy Docora without ads</strong><span className="block text-[11px] text-slate-500 mt-0.5">Explore your ad-free options</span></span>
+            <span className="text-xs font-bold text-blue-600">Upgrade</span><ChevronRight size={17} className="shrink-0 text-blue-600" />
           </button>
           <button
             type="button"
             onClick={handleReward}
             disabled={!allowed || adFree || rewardBusy}
-            className="mt-3 w-full flex items-center justify-center gap-2 rounded-xl border border-teal-100 bg-teal-50/50 px-3 py-2.5 text-xs font-bold text-primary disabled:opacity-50"
+            className="mt-2.5 w-full flex items-center justify-center gap-2 rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2 text-xs font-bold text-blue-700 disabled:opacity-50"
           >
-            <PlayCircle size={16} />
+            <PlayCircle size={15} />
             {adFree ? 'Your ad-free time is active' : rewardBusy ? 'Opening ad…' : 'Watch an ad for 30 minutes ad-free'}
           </button>
         </div>
@@ -148,12 +166,12 @@ export function HomeScreen() {
             <button key={category.id} type="button" onClick={() => navigate(`/categories/${category.type}`)} className="home-shortcut">
               <span className="home-shortcut-icon">
                 {theme.mark === 'folder' ? (
-                  <FolderOpen className="home-folder-mark" size={22} fill="currentColor" />
+                  <FolderOpen className="home-folder-mark" size={20} strokeWidth={2.2} />
                 ) : (
                   <span className={`home-format-mark ${theme.mark}`}>{theme.mark === 'word' ? 'W' : theme.mark === 'excel' ? 'X' : theme.mark === 'ppt' ? 'P' : 'PDF'}</span>
                 )}
               </span>
-              <span>{theme.label}</span>
+              <span className="home-shortcut-label">{theme.label}</span>
             </button>
           );
         })}

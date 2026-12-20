@@ -23,7 +23,9 @@ public class MainActivity extends BridgeActivity {
     private void handleIncomingIntent(Intent intent, boolean isColdStart) {
         if (intent == null) return;
         String action = intent.getAction();
-        if (Intent.ACTION_VIEW.equals(action) || Intent.ACTION_SEND.equals(action)) {
+        if (Intent.ACTION_VIEW.equals(action)
+                || Intent.ACTION_SEND.equals(action)
+                || Intent.ACTION_SEND_MULTIPLE.equals(action)) {
             DocumentBridgePlugin.handleIncomingIntent(this, intent, isColdStart);
         }
     }

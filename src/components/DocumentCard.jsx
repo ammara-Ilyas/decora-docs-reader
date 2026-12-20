@@ -47,6 +47,8 @@ export function DocumentCard({ doc, compact = false }) {
           {doc.name}
         </h3>
         <div className="document-card-meta flex items-center gap-2 mt-1 text-[11px] text-slate-600 font-medium">
+          <span className="uppercase font-semibold text-blue-700">{doc.format || doc.type || 'FILE'}</span>
+          <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>{doc.date}</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>{doc.size}</span>
