@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, FileText, Lock, HardDrive, Globe, Trash2, Mail, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, FileText, Lock, HardDrive, Globe, Trash2, Mail } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { PageContainer } from '../components/PageContainer';
 
@@ -8,22 +8,22 @@ const sections = [
   {
     icon: FileText,
     title: 'Documents you choose',
-    content: 'All Docs accesses documents you select, open, or share with the app. On Android, the system file picker and sharing controls determine which files the app can access. The app does not request broad access to scan your device storage.',
+    content: 'Docora accesses documents you select, open, or share with the app. On Android, the system file picker and sharing controls determine which files the app can access. The app does not request broad access to scan your device storage.',
   },
   {
     icon: HardDrive,
     title: 'Storage on your device',
-    content: 'Documents you import may be copied into app-private storage. Document details and preferences are also stored locally to provide features such as your library. Documents are processed on your device rather than uploaded to Optify Studio for viewing.',
+    content: 'Documents you import may be copied into app-private storage. Document details and preferences are also stored locally to provide features such as your library. Documents are processed on your device rather than uploaded to Apexora Technologies for viewing.',
   },
   {
     icon: Lock,
     title: 'Information and security',
-    content: 'All Docs does not require an account to read documents. Android’s app sandbox helps protect app-private data from other apps. Keep your device and operating system secure, as no storage system can guarantee absolute security.',
+    content: 'Docora does not require an account to read documents. Android’s app sandbox helps protect app-private data from other apps. Keep your device and operating system secure, as no storage system can guarantee absolute security.',
   },
   {
     icon: Globe,
     title: 'External services and sharing',
-    content: 'All Docs uses Google AdMob to show ads, including optional rewarded ads. Google and its partners may collect identifiers, IP address, device information and ad interaction data to provide, measure and personalize ads where permitted. Use Advertising privacy options in Settings where available to manage choices. Google Play processes in-app purchases and may collect transaction and device information under its own privacy policy. Opening Google Play, sharing a link, visiting our website or contacting us may also use the internet. If you email us, we receive the information you choose to send.',
+    content: 'Docora uses Google AdMob to show ads, including optional rewarded ads. Google and its partners may collect identifiers, IP address, device information and ad interaction data to provide, measure and personalize ads where permitted. Use Advertising privacy options in Settings where available to manage choices. Google Play processes in-app purchases and may collect transaction and device information under its own privacy policy. Opening Google Play, sharing a link, visiting our website or contacting us may also use the internet. If you email us, we receive the information you choose to send.',
   },
   {
     icon: Trash2,
@@ -39,7 +39,7 @@ export function PrivacyPolicyScreen() {
     <PageContainer hasBottomNav className="settings-detail-page px-4">
       <AppHeader
         title="Privacy Policy"
-        subtitle="How All Docs handles your information"
+        subtitle="How Docora handles your information"
         showBack={true}
         onBack={() => navigate('/settings')}
       />
@@ -55,7 +55,7 @@ export function PrivacyPolicyScreen() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-teal-200">Your privacy matters</p>
             <h2 className="text-lg font-black tracking-tight leading-tight mt-1">Your documents, on your device.</h2>
-            <p className="text-xs text-teal-100 leading-relaxed mt-2">A clear guide to how All Docs by Optify Studio handles your information.</p>
+            <p className="text-xs text-teal-100 leading-relaxed mt-2">A clear guide to how Docora by Apexora Technologies handles your information.</p>
           </div>
         </div>
       </div>
@@ -89,10 +89,7 @@ export function PrivacyPolicyScreen() {
           </div>
           <div className="min-w-0">
             <h3 className="text-sm font-bold text-slate-800">Questions about privacy?</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mt-1">Contact Optify Studio and we’ll be happy to help.</p>
-            <a href="mailto:info@optify.studio" className="inline-flex items-center gap-1 text-xs font-bold text-primary mt-3 break-all">
-              info@optify.studio <ArrowUpRight size={14} className="shrink-0" />
-            </a>
+            <p className="text-xs text-slate-600 leading-relaxed mt-1">Contact Apexora Technologies via our Google Play support listing and we’ll be happy to help.</p>
           </div>
         </div>
       </section>

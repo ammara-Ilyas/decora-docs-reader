@@ -63,8 +63,8 @@ export function HomeScreen() {
     <PageContainer hasBottomNav className="home-reference-page px-4 pt-safe">
       <header className="home-reference-header">
         <div>
-          <p>Good morning</p>
-          <h1>Reader <span aria-hidden="true">👋</span></h1>
+          <p>All Your Documents, One Place</p>
+          <h1>Docora</h1>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -126,7 +126,7 @@ export function HomeScreen() {
             aria-label="Upgrade to remove ads, open settings"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-primary"><Sparkles size={20} /></span>
-            <span className="min-w-0 flex-1"><strong className="block text-sm font-bold text-slate-800">Enjoy All Docs without ads</strong><span className="block text-xs text-slate-500 mt-0.5">Explore your ad-free options</span></span>
+            <span className="min-w-0 flex-1"><strong className="block text-sm font-bold text-slate-800">Enjoy Docora without ads</strong><span className="block text-xs text-slate-500 mt-0.5">Explore your ad-free options</span></span>
             <span className="text-xs font-bold text-primary">Upgrade</span><ChevronRight size={18} className="shrink-0 text-primary" />
           </button>
           <button
@@ -177,7 +177,7 @@ export function HomeScreen() {
           <EmptyState
             type="default"
             title="No Documents Yet"
-            description="Tap below to import documents from your device, or open any file using 'Open with All Docs'."
+            description="Tap below to import documents from your device, or open any file using 'Open with Docora'."
             actionLabel="Import Documents"
             onAction={importDocuments}
           />

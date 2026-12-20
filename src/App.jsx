@@ -140,7 +140,7 @@ function AppLayout() {
           DocumentBridge.exitApp();
         }}
         title="Exit Application?"
-        message="Are you sure you want to exit All Docs - Document Reader?"
+        message="Are you sure you want to exit Docora?"
         confirmLabel="Exit"
         cancelLabel="Stay"
         isDestructive={false}

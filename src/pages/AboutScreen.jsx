@@ -2,21 +2,16 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   FileText,
-  ShieldCheck,
   Zap,
   Lock,
   Layers,
-  Sparkles,
-  Smartphone,
   CheckCircle2,
   Heart,
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
+  Building2,
 } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { PageContainer } from '../components/PageContainer';
+import { DocoraLogo } from '../components/DocoraLogo';
 import { useAppVersion } from '../hooks/useAppVersion';
 
 export function AboutScreen() {
@@ -28,7 +23,7 @@ export function AboutScreen() {
       {/* Sticky Header */}
       <AppHeader
         title="About Us"
-        subtitle="About All Docs &amp; Developer Information"
+        subtitle="About Docora &amp; Developer Information"
         showBack={true}
         onBack={() => navigate('/settings')}
       />
@@ -38,15 +33,15 @@ export function AboutScreen() {
         style={{ background: 'linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)' }}
         className="mt-3 mb-6 p-6 rounded-3xl border border-blue-100 shadow-[0_8px_24px_rgba(16,27,51,0.08)] text-center flex flex-col items-center"
       >
-        <div className="w-16 h-16 rounded-3xl bg-[#101B33] text-white flex items-center justify-center shadow-md mb-3 border border-white/20">
-          <FileText size={36} strokeWidth={2.4} />
+        <div className="w-16 h-16 rounded-3xl overflow-hidden shadow-md mb-3 border border-blue-200/70">
+          <DocoraLogo size={64} />
         </div>
 
         <h2 className="text-xl font-black text-slate-900 tracking-tight">
-          All Docs
+          Docora
         </h2>
         <p className="text-xs font-semibold text-primary uppercase tracking-wider mt-0.5">
-          Document Reader &amp; Manager
+          All Your Documents, One Place
         </p>
 
         <div className="flex items-center gap-2 mt-3">
@@ -60,7 +55,7 @@ export function AboutScreen() {
         </div>
 
         <p className="text-xs text-slate-600 mt-4 max-w-sm leading-relaxed">
-          All Docs is a document reader for Android. It opens PDF, Word, Excel, PowerPoint, and photo documents on your device. Optional advertising and Google Play purchases use internet services.
+          Docora is a document reader and manager for Android by Apexora Technologies. Read, manage &amp; organize PDF, Word, Excel, PowerPoint, and image documents easily in one place. Optional advertising and Google Play purchases use internet services.
         </p>
       </div>
 
@@ -107,7 +102,7 @@ export function AboutScreen() {
               Storage Access Framework (SAF)
             </h4>
             <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              We never ask for broad file scanning permissions (<code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded">MANAGE_EXTERNAL_STORAGE</code>). Only documents you explicitly choose or open with All Docs are kept in your app-private sandbox.
+              We never ask for broad file scanning permissions (<code className="text-[10px] bg-slate-100 px-1 py-0.5 rounded">MANAGE_EXTERNAL_STORAGE</code>). Only documents you explicitly choose or open with Docora are kept in your app-private sandbox.
             </p>
           </div>
         </div>
@@ -129,28 +124,16 @@ export function AboutScreen() {
 
       <section className="mb-6 space-y-3">
         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider px-2">
-          Developer &amp; Contact
+          Developer &amp; Brand
         </h3>
-        <div className="bg-white p-4 rounded-2xl border border-teal-900/5 shadow-xs space-y-3">
-          <div>
-            <h4 className="text-sm font-bold text-slate-800">Optify Studio</h4>
-            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Software engineering studio building web and mobile apps, AI automation, and cloud solutions.
-            </p>
+        <div className="bg-white p-4 rounded-2xl border border-teal-900/5 shadow-xs flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <Building2 size={20} />
           </div>
-          <div className="space-y-3 text-xs text-slate-600">
-            <a href="https://optify.studio" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-primary font-semibold">
-              <Globe size={16} className="shrink-0" /> optify.studio
-            </a>
-            <a href="mailto:info@optify.studio" className="flex items-center gap-2 text-primary font-semibold">
-              <Mail size={16} className="shrink-0" /> info@optify.studio
-            </a>
-            <a href="tel:+923184988291" className="flex items-center gap-2 text-primary font-semibold">
-              <Phone size={16} className="shrink-0" /> +92-318-4988291
-            </a>
-            <p className="flex items-start gap-2 leading-relaxed">
-              <MapPin size={16} className="shrink-0" />
-              <span>RM Centre, opp. Mukhtar A Sheikh, Shah Rukn-e-Alam, Multan, Pakistan</span>
+          <div>
+            <h4 className="text-sm font-bold text-slate-800">Apexora Technologies</h4>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Creator of Docora — focused on clean, fast, and reliable document reading and organization tools for mobile devices.
             </p>
           </div>
         </div>
@@ -164,7 +147,7 @@ export function AboutScreen() {
           <span>for offline productivity</span>
         </div>
         <p className="text-[11px] text-slate-500">
-          Copyright &copy; 2026 Optify Studio. All rights reserved.
+          Copyright &copy; 2026 Apexora Technologies. All rights reserved.
         </p>
       </div>
     </PageContainer>

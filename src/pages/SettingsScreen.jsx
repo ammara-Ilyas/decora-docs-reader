@@ -24,6 +24,7 @@ import { AppReviewService } from '../services/appReviewService';
 import { AppUpdateService } from '../services/appUpdateService';
 import { useAppVersion } from '../hooks/useAppVersion';
 import { MonetizationSettings } from '../components/MonetizationSettings';
+import { DocoraLogo } from '../components/DocoraLogo';
 
 export function SettingsScreen() {
   const navigate = useNavigate();
@@ -51,8 +52,8 @@ export function SettingsScreen() {
   // 2. Handle Share App
   const handleShareApp = async () => {
     const shareData = {
-      title: 'All Docs - Document Reader & Manager',
-      text: 'Check out All Docs, a document reader for PDF, Word, Excel, PowerPoint, and images.',
+      title: 'Docora - All Your Documents, One Place',
+      text: 'Check out Docora by Apexora Technologies — read, manage & organize all your documents easily in one place.',
       url: 'https://play.google.com/store/apps/details?id=studio.optify.pdfreader',
     };
 
@@ -111,15 +112,15 @@ export function SettingsScreen() {
         className="mt-3 mb-6 p-5 rounded-3xl text-white shadow-[0_12px_28px_rgba(16,27,51,0.22)] border border-blue-400/20 relative overflow-hidden"
       >
         <div className="relative z-10 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shrink-0 shadow-inner">
-            <FileText size={28} strokeWidth={2.4} />
+          <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-inner overflow-hidden">
+            <DocoraLogo size={56} />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-black text-white tracking-tight leading-tight drop-shadow-xs">
-              All Docs
+              Docora
             </h2>
             <p className="text-xs text-blue-200 font-semibold mt-0.5">
-              Document Reader &amp; Manager
+              All Your Documents, One Place
             </p>
             <div className="flex flex-wrap items-center gap-2 mt-2.5">
               <span className="whitespace-nowrap px-3 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold tracking-wider">
@@ -309,7 +310,7 @@ export function SettingsScreen() {
           </div>
 
           <div className="p-3 bg-teal-50/60 rounded-2xl text-[11px] text-slate-600 leading-relaxed border border-teal-100/50">
-            All Docs does not request full device storage permissions. Only documents explicitly picked or opened by you are kept in your private app sandbox.
+            Docora does not request full device storage permissions. Only documents explicitly picked or opened by you are kept in your private app sandbox.
           </div>
         </div>
       </section>
@@ -317,7 +318,7 @@ export function SettingsScreen() {
       </div>
       {/* Footer copyright */}
       <div className="text-center text-[11px] text-slate-400 py-2">
-        <p>All Docs • Document Reader &amp; Manager</p>
+        <p>Docora • by Apexora Technologies</p>
       </div>
 
       {/* Rating & Review Dialog */}
@@ -325,11 +326,11 @@ export function SettingsScreen() {
         isOpen={isRatingModalOpen}
         onClose={() => setIsRatingModalOpen(false)}
         position="center"
-        title="Enjoying All Docs?"
+        title="Enjoying Docora?"
       >
         <div className="text-center pt-1 pb-2">
           <p className="text-xs text-slate-600 mb-4">
-            Your feedback helps us keep All Docs 100% free, offline, and continuously improved.
+            Your feedback helps us keep Docora 100% free, offline, and continuously improved.
           </p>
 
           {/* Star selector */}

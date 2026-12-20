@@ -66,7 +66,7 @@ export function DocumentProvider({ children }) {
             const exists = prev.some((d) => d.id === launchDoc.id);
             return exists ? prev : [launchDoc, ...prev];
           });
-          showToast(`Saved in All Docs: ${launchDoc.name}`);
+          showToast(`Saved in Docora: ${launchDoc.name}`);
           setPendingViewerDocId(launchDoc.id);
         }
       } catch (err) {
@@ -91,7 +91,7 @@ export function DocumentProvider({ children }) {
               const filtered = prev.filter((d) => d.id !== saved.id);
               return [saved, ...filtered];
             });
-            showToast(`Saved in All Docs: ${saved.name}`);
+            showToast(`Saved in Docora: ${saved.name}`);
             setPendingViewerDocId(saved.id);
           }
         });

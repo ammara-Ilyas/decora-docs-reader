@@ -1,6 +1,6 @@
 {
   "appId": "studio.optify.pdfreader",
-  "appName": "PDF Reader",
+  "appName": "Docora",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"
