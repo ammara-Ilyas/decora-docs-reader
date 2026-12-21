@@ -31,8 +31,6 @@ import { FileInfoModal } from './components/FileInfoModal';
 import { ConfirmDialog } from './components/ConfirmDialog';
 import { Toast } from './components/Toast';
 import { GlobalDragOverlay } from './components/GlobalDragOverlay';
-import { AdsProvider } from './context/AdsContext';
-import { AdsController } from './components/AdsController';
 
 function AppLayout() {
   const location = useLocation();
@@ -77,7 +75,6 @@ function AppLayout() {
 
   return (
     <div className={`app-surface min-h-screen flex flex-col font-sans text-slate-800 antialiased selection:bg-teal-200 ${shouldShowBottomNav ? 'app-with-navigation' : ''}`}>
-      <AdsController />
       <Routes>
         <Route
           path="/"
@@ -159,7 +156,7 @@ function AppLayout() {
 export default function App() {
   return (
     <DocumentProvider>
-      <AdsProvider><Router><AppLayout /></Router></AdsProvider>
+      <Router><AppLayout /></Router>
     </DocumentProvider>
   );
 }

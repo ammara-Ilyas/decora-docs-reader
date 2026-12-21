@@ -14,13 +14,11 @@
     "android": "npm run sync && cap open android"
   },
   "dependencies": {
-    "@capacitor-community/admob": "^8.4.0",
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
     "@capacitor/core": "^8.0.0",
     "@capgo/capacitor-android-inline-install": "^8.0.0",
     "@capgo/capacitor-in-app-review": "^8.2.11",
-    "@capgo/native-purchases": "^8.9.16",
     "docx-preview": "^0.4.1",
     "jszip": "^3.10.2",
     "lucide-react": "^1.72.0",

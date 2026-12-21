@@ -23,7 +23,7 @@ const sections = [
   {
     icon: Globe,
     title: 'External services and sharing',
-    content: 'Decora Docs Reader uses Google AdMob to show ads, including optional rewarded ads. Google and its partners may collect identifiers, IP address, device information and ad interaction data to provide, measure and personalize ads where permitted. Use Advertising privacy options in Settings where available to manage choices. Google Play processes in-app purchases and may collect transaction and device information under its own privacy policy. Opening Google Play, sharing a link, visiting our website or contacting us may also use the internet. If you email us, we receive the information you choose to send.',
+    content: 'Opening Google Play, sharing a link, visiting our website or contacting us may use the internet. If you email us, we receive the information you choose to send. Third-party services linked from the app are governed by their own privacy policies.',
   },
   {
     icon: Trash2,

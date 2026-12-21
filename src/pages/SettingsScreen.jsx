@@ -23,7 +23,6 @@ import { useDocuments } from '../context/DocumentContext';
 import { AppReviewService } from '../services/appReviewService';
 import { AppUpdateService } from '../services/appUpdateService';
 import { useAppVersion } from '../hooks/useAppVersion';
-import { MonetizationSettings } from '../components/MonetizationSettings';
 import { DecoraLogo } from '../components/DecoraLogo';
 
 export function SettingsScreen() {
@@ -203,8 +202,6 @@ export function SettingsScreen() {
             <ChevronRight size={17} />
           </button>
         </div>
-
-        <MonetizationSettings />
 
         <h3 className="settings-section-label">Storage &amp; Privacy</h3>
         <div className="settings-unified-card settings-storage-card">
