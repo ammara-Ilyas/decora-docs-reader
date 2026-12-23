@@ -32,6 +32,12 @@ android/.idea/
 android/*.iml
 android/app/*.iml
 
+# Android signing keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+
 # PDF files
 *.pdf
 
