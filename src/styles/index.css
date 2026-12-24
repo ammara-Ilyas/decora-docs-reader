@@ -36,9 +36,9 @@
 }
 
 .app-surface { background: linear-gradient(180deg, #def8f7 0%, #f5fbfa 25%, #ffffff 100%); }
-.app-navigation { bottom: var(--ad-banner-height, 0px); }
+.app-navigation { bottom: 0; }
 
-.app-surface main.pb-safe-nav { padding-bottom: calc(6rem + var(--safe-bottom) + var(--ad-banner-height, 0px)); }
+.app-surface main.pb-safe-nav { padding-bottom: calc(6rem + var(--safe-bottom)); }
 .home-reference-page { background:linear-gradient(180deg,#aeecef 0,#d7f5f3 18%,#f1f9f8 39%,#fff 62%); }
 .home-reference-header { min-height:70px; display:flex; align-items:center; justify-content:space-between; padding:12px 0 9px; color:#063b42; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
 .home-reference-header p { margin:0 0 2px; font-family:inherit; font-size:12px; line-height:1.1; font-weight:700; }.home-reference-header h1 { margin:0; font-family:inherit; font-size:15px; line-height:1.15; letter-spacing:-.25px; font-weight:800; }
@@ -657,13 +657,13 @@
 @media (min-width: 600px) {
   .app-with-navigation { padding-left: calc(80px + var(--safe-left)); }
   .app-navigation {
-    top: 0; right: auto; bottom: var(--ad-banner-height, 0px); width: calc(80px + var(--safe-left));
+    top: 0; right: auto; bottom: 0; width: calc(80px + var(--safe-left));
     padding: var(--safe-top) 0 var(--safe-bottom) var(--safe-left);
     border-top: 0; border-right: 1px solid rgba(6, 57, 62, .1);
   }
   .app-navigation-items { display: flex; height: auto; max-height: 100%; flex-direction: column; justify-content: flex-start; gap: 6px; overflow-y: auto; padding-top: 16px; }
   .app-navigation-link { flex: none; width: 100%; min-height: 58px; }
-  .app-surface main.pb-safe-nav { padding-bottom: calc(2rem + var(--safe-bottom) + var(--ad-banner-height, 0px)); }
+  .app-surface main.pb-safe-nav { padding-bottom: calc(2rem + var(--safe-bottom)); }
   .app-with-navigation .page-container { max-width: 1000px; padding-left: 24px; padding-right: calc(24px + var(--safe-right)); }
   .viewer-reference { width: 100%; box-shadow: none; }
   .viewer-reference-header, .viewer-reference-toolbar, .viewer-reference-footer { padding-left: calc(16px + var(--safe-left)); padding-right: calc(16px + var(--safe-right)); }
@@ -800,7 +800,7 @@ body {
 }
 
 .home-reference-page {
-  padding-bottom: calc(6rem + var(--safe-bottom) + var(--ad-banner-height, 0px));
+  padding-bottom: calc(6rem + var(--safe-bottom));
 }
 
 .home-reference-header {
@@ -953,19 +953,6 @@ body {
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
-}
-
-.home-upgrade {
-  margin-top: 12px;
-  border-color: #dce7f8 !important;
-  border-radius: 16px !important;
-  box-shadow: var(--card-shadow) !important;
-}
-
-.home-upgrade > button:last-child {
-  border-color: #dbeafe;
-  color: #1d4ed8;
-  background: #eff6ff;
 }
 
 .home-shortcuts {
@@ -1403,12 +1390,6 @@ body {
     margin-top: 0;
   }
 
-  .home-upgrade {
-    grid-column: 1;
-    grid-row: 5;
-    margin-top: 0;
-  }
-
   .home-shortcuts {
     grid-column: 1;
     grid-row: 6;
@@ -1458,7 +1439,6 @@ body {
     var(--gradient-soft);
 }
 
-.home-upgrade,
 .settings-page .settings-grid > section > .bg-white,
 .settings-page .settings-grid > section > div.bg-white {
   background-image: linear-gradient(135deg, #fff 0%, #fff 70%, #f3f7ff 100%);
@@ -1488,17 +1468,6 @@ body {
   color: #fff;
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 65%, #3b82f6 100%);
   box-shadow: 0 4px 10px rgba(37, 99, 235, .2);
-}
-
-.home-upgrade > button:last-child:not(:disabled) {
-  color: #fff;
-  background-color: #2563eb;
-  background-image: var(--gradient-button);
-  box-shadow: 0 5px 12px rgba(37, 99, 235, .16);
-}
-
-.home-upgrade > button:last-child:not(:disabled):hover {
-  background-image: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
 }
 
 .home-shortcut-icon {

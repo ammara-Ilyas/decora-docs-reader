@@ -88,7 +88,7 @@ export function AboutScreen() {
               Offline document viewing
             </h4>
             <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              Documents open from local storage. Advertising, purchases and some external services require an internet connection.
+              Documents open from local storage. Some external services require an internet connection.
             </p>
           </div>
         </div>

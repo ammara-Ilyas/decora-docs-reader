@@ -23,7 +23,7 @@ const sections = [
   {
     icon: Globe,
     title: 'External services and sharing',
-    content: 'Opening Google Play, sharing a link, visiting our website or contacting us may use the internet. If you email us, we receive the information you choose to send. Third-party services linked from the app are governed by their own privacy policies.',
+    content: 'Decora Docs Reader does not display advertisements or collect data for advertising. Opening Google Play, sharing a link, visiting our website or contacting us may use the internet. If you email us, we receive the information you choose to send. Third-party services linked from the app are governed by their own privacy policies.',
   },
   {
     icon: Trash2,
