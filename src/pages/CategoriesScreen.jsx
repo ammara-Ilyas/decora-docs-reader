@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { FolderOpen } from 'lucide-react';
 import { AppHeader } from '../components/AppHeader';
 import { DocumentCard } from '../components/DocumentCard';
 import { DocumentSortBar } from '../components/DocumentSortBar';
@@ -46,6 +47,22 @@ export function CategoriesScreen() {
   const handleImport = () => importDocuments(activeType);
 
   const currentCategory = categories.find((c) => c.type === activeType) || categories[0];
+  const shortcutMarks = {
+    all: 'folder',
+    pdf: 'pdf',
+    word: 'word',
+    excel: 'excel',
+    ppt: 'ppt',
+    image: 'image',
+  };
+  const shortcutLabels = {
+    all: 'All Docs',
+    pdf: 'PDF',
+    word: 'Word',
+    excel: 'Excel',
+    ppt: 'PPT',
+    image: 'Images',
+  };
 
   // Filtered and sorted documents
   const filteredDocuments = useMemo(() => {
@@ -74,22 +91,30 @@ export function CategoriesScreen() {
         }
       />
 
-      {/* Category Pills Navigation */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-3 pb-2">
+      {/* Category Shortcuts */}
+      <div className="category-shortcut-row" role="group" aria-label="Document categories">
         {categories.map((cat) => {
           const isActive = cat.type === activeType;
+          const mark = shortcutMarks[cat.type] || 'folder';
           return (
             <button
               key={cat.id}
               type="button"
               onClick={() => handleTabChange(cat.type)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all shrink-0 active:scale-95 ${
-                isActive
-                  ? 'bg-primary text-white shadow-xs'
-                  : 'bg-white text-slate-600 border border-teal-900/5 hover:bg-slate-50'
-              }`}
+              aria-pressed={isActive}
+              aria-label={`${shortcutLabels[cat.type] || cat.name}, ${cat.count} documents`}
+              className={`home-shortcut category-shortcut${isActive ? ' category-shortcut-active' : ''}`}
             >
-              {cat.name} ({cat.count})
+              <span className="home-shortcut-icon">
+                {mark === 'folder' ? (
+                  <FolderOpen className="home-folder-mark" size={20} strokeWidth={2.2} />
+                ) : (
+                  <span className={`home-format-mark ${mark}`}>
+                    {mark === 'word' ? 'W' : mark === 'excel' ? 'X' : mark === 'ppt' ? 'P' : mark === 'image' ? 'IMG' : 'PDF'}
+                  </span>
+                )}
+              </span>
+              <span className="home-shortcut-label">{shortcutLabels[cat.type] || cat.name}</span>
             </button>
           );
         })}

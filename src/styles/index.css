@@ -1479,17 +1479,14 @@ body {
   background-image: var(--gradient-light-blue);
 }
 
-.home-format-mark,
-.home-format-mark.pdf,
-.home-format-mark.word,
-.home-format-mark.excel,
-.home-format-mark.ppt {
+.home-format-mark {
   background-image: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   box-shadow: 0 3px 8px rgba(37, 99, 235, .22);
 }
 
 .home-format-mark.pdf {
-  background-image: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  background-image: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 3px 8px rgba(220, 38, 38, .2);
 }
 
 .home-format-mark.word {
@@ -1497,16 +1494,84 @@ body {
 }
 
 .home-format-mark.excel {
-  background-image: linear-gradient(135deg, #1e40af 0%, #60a5fa 100%);
+  background-image: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  box-shadow: 0 3px 8px rgba(5, 150, 105, .2);
 }
 
 .home-format-mark.ppt {
-  background-image: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+  background-image: linear-gradient(135deg, #c2410c 0%, #f97316 100%);
+  box-shadow: 0 3px 8px rgba(234, 88, 12, .2);
+}
+
+.home-format-mark.image {
+  background-image: linear-gradient(135deg, #6d28d9 0%, #a855f7 100%);
+  box-shadow: 0 3px 8px rgba(124, 58, 237, .2);
 }
 
 .document-format-badge {
-  background-image: var(--gradient-blue);
-  box-shadow: 0 3px 8px rgba(37, 99, 235, .18);
+  background-image: none;
+  background-color: #475569;
+  box-shadow: 0 3px 8px rgba(71, 85, 105, .18);
+}
+
+.document-format-badge.tone-pdf {
+  background-image: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 3px 8px rgba(220, 38, 38, .2);
+}
+
+.document-format-badge.tone-word {
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+}
+
+.document-format-badge.tone-excel {
+  background-image: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  box-shadow: 0 3px 8px rgba(5, 150, 105, .2);
+}
+
+.document-format-badge.tone-ppt {
+  background-image: linear-gradient(135deg, #c2410c 0%, #f97316 100%);
+  box-shadow: 0 3px 8px rgba(234, 88, 12, .2);
+}
+
+.document-format-badge.tone-image {
+  background-image: linear-gradient(135deg, #6d28d9 0%, #a855f7 100%);
+  box-shadow: 0 3px 8px rgba(124, 58, 237, .2);
+}
+
+.category-shortcut-row {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 0 10px;
+  scrollbar-width: none;
+}
+
+.category-shortcut-row::-webkit-scrollbar {
+  display: none;
+}
+
+.category-shortcut {
+  flex: 0 0 50px;
+  padding: 4px 1px;
+}
+
+.category-shortcut .home-shortcut-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.category-shortcut .home-shortcut-label {
+  font-size: 9px;
+}
+
+.category-shortcut-active .home-shortcut-icon {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, .14), 0 5px 14px rgba(37, 99, 235, .13);
+}
+
+.category-shortcut-active .home-shortcut-label {
+  color: #1d4ed8;
+  font-weight: 750;
 }
 
 .category-card {
