@@ -1,4 +1,4 @@
-package com.apexoratechnologies.docora;
+package com.apexoratechnologies.decora;
 
 import android.app.Activity;
 import android.content.ClipData;

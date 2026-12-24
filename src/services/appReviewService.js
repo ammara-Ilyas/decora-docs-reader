@@ -1,7 +1,7 @@
 import { CapgoInAppReview } from '@capgo/capacitor-in-app-review';
 
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora';
-const MARKET_URL = 'market://details?id=com.apexoratechnologies.docora';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.apexoratechnologies.decora';
+const MARKET_URL = 'market://details?id=com.apexoratechnologies.decora';
 
 export class AppReviewService {
   /**

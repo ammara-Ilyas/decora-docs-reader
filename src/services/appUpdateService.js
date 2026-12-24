@@ -1,6 +1,6 @@
 import { AndroidInlineInstall } from '@capgo/capacitor-android-inline-install';
 
-const APP_PACKAGE_ID = 'com.apexoratechnologies.docora';
+const APP_PACKAGE_ID = 'com.apexoratechnologies.decora';
 const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${APP_PACKAGE_ID}`;
 
 export class AppUpdateService {

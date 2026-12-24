@@ -53,7 +53,7 @@ export function SettingsScreen() {
     const shareData = {
       title: 'Decora Docs Reader',
       text: 'Decora Docs Reader by Apexora Technologies — Your Documents, Organized.',
-      url: 'https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora',
+      url: 'https://play.google.com/store/apps/details?id=com.apexoratechnologies.decora',
     };
 
     if (navigator.share) {
@@ -73,11 +73,11 @@ export function SettingsScreen() {
   const copyShareLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(
-        'https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora'
+        'https://play.google.com/store/apps/details?id=com.apexoratechnologies.decora'
       );
       showToast('Play Store link copied to clipboard');
     } else {
-      showToast('Sharing link: https://play.google.com/store/apps/details?id=com.apexoratechnologies.docora');
+      showToast('Sharing link: https://play.google.com/store/apps/details?id=com.apexoratechnologies.decora');
     }
   };
 

@@ -12,10 +12,10 @@ if (releaseBuildRequested && !releaseSigningConfigured) {
 }
 
 android {
-    namespace "com.apexoratechnologies.docora"
+    namespace "com.apexoratechnologies.decora"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.apexoratechnologies.docora"
+        applicationId "com.apexoratechnologies.decora"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2
