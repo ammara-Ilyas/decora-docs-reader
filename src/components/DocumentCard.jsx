@@ -4,6 +4,25 @@ import { MoreVertical, Star } from 'lucide-react';
 import { DocumentIcon } from './DocumentIcon';
 import { useDocuments } from '../context/DocumentContext';
 
+const documentTypeTextColors = {
+  pdf: 'text-red-700',
+  word: 'text-blue-700',
+  doc: 'text-blue-700',
+  docx: 'text-blue-700',
+  excel: 'text-emerald-700',
+  xls: 'text-emerald-700',
+  xlsx: 'text-emerald-700',
+  ppt: 'text-orange-700',
+  pptx: 'text-orange-700',
+  powerpoint: 'text-orange-700',
+  image: 'text-purple-700',
+  jpg: 'text-purple-700',
+  jpeg: 'text-purple-700',
+  png: 'text-purple-700',
+  webp: 'text-purple-700',
+  gif: 'text-purple-700',
+};
+
 export function DocumentCard({ doc, compact = false, layout = 'list' }) {
   const navigate = useNavigate();
   const { toggleFavorite, openActionMenu, markDocumentOpened } = useDocuments();
@@ -30,6 +49,7 @@ export function DocumentCard({ doc, compact = false, layout = 'list' }) {
     : doc.slides
     ? `${doc.slides} slides`
     : doc.dimensions || null;
+  const documentType = (doc.type || '').toLowerCase();
 
   return (
     <div
@@ -47,7 +67,9 @@ export function DocumentCard({ doc, compact = false, layout = 'list' }) {
           {doc.name}
         </h3>
         <div className="document-card-meta flex items-center gap-2 mt-1 text-[11px] text-slate-600 font-medium">
-          <span className="uppercase font-semibold text-blue-700">{doc.format || doc.type || 'FILE'}</span>
+          <span className={`uppercase font-semibold ${documentTypeTextColors[documentType] || 'text-slate-700'}`}>
+            {doc.format || doc.type || 'FILE'}
+          </span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />
           <span>{doc.date}</span>
           <span className="w-1 h-1 rounded-full bg-slate-300" />

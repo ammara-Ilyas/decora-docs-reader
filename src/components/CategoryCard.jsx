@@ -16,9 +16,9 @@ export function CategoryCard({ category }) {
       case 'pdf':
         return {
           icon: FileText,
-          bg: 'bg-blue-50 text-blue-700',
-          badge: 'bg-blue-50 text-blue-700',
-          border: 'border-blue-100',
+          bg: 'bg-red-50 text-red-700',
+          badge: 'bg-red-50 text-red-700',
+          border: 'border-red-100',
         };
       case 'word':
         return {
@@ -30,23 +30,23 @@ export function CategoryCard({ category }) {
       case 'excel':
         return {
           icon: FileSpreadsheet,
-          bg: 'bg-blue-50 text-blue-700',
-          badge: 'bg-blue-50 text-blue-700',
-          border: 'border-blue-100',
+          bg: 'bg-emerald-50 text-emerald-700',
+          badge: 'bg-emerald-50 text-emerald-700',
+          border: 'border-emerald-100',
         };
       case 'ppt':
         return {
           icon: Presentation,
-          bg: 'bg-blue-50 text-blue-700',
-          badge: 'bg-blue-50 text-blue-700',
-          border: 'border-blue-100',
+          bg: 'bg-orange-50 text-orange-700',
+          badge: 'bg-orange-50 text-orange-700',
+          border: 'border-orange-100',
         };
       case 'image':
         return {
           icon: ImageIcon,
-          bg: 'bg-blue-50 text-blue-700',
-          badge: 'bg-blue-50 text-blue-700',
-          border: 'border-blue-100',
+          bg: 'bg-purple-50 text-purple-700',
+          badge: 'bg-purple-50 text-purple-700',
+          border: 'border-purple-100',
         };
       default:
         return {

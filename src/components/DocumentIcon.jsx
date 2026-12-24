@@ -36,8 +36,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
     switch (normType) {
       case 'pdf':
         return {
-          bg: 'bg-blue-50 text-blue-700 border border-blue-100',
-          badge: 'bg-blue-600 text-white',
+          bg: 'bg-red-50 text-red-700 border border-red-100',
+          badge: 'bg-red-600 text-white',
           Icon: FileText,
           label: format || 'PDF',
         };
@@ -54,8 +54,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
       case 'xls':
       case 'xlsx':
         return {
-          bg: 'bg-blue-50 text-blue-700 border border-blue-100',
-          badge: 'bg-blue-600 text-white',
+          bg: 'bg-emerald-50 text-emerald-700 border border-emerald-100',
+          badge: 'bg-emerald-600 text-white',
           Icon: FileSpreadsheet,
           label: format || 'XLS',
         };
@@ -63,8 +63,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
       case 'pptx':
       case 'powerpoint':
         return {
-          bg: 'bg-blue-50 text-blue-700 border border-blue-100',
-          badge: 'bg-blue-600 text-white',
+          bg: 'bg-orange-50 text-orange-700 border border-orange-100',
+          badge: 'bg-orange-600 text-white',
           Icon: Presentation,
           label: format || 'PPT',
         };
@@ -75,8 +75,8 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
       case 'webp':
       case 'gif':
         return {
-          bg: 'bg-blue-50 text-blue-700 border border-blue-100',
-          badge: 'bg-blue-600 text-white',
+          bg: 'bg-purple-50 text-purple-700 border border-purple-100',
+          badge: 'bg-purple-600 text-white',
           Icon: ImageIcon,
           label: format || 'IMG',
         };
@@ -93,23 +93,43 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
   const style = getStyle();
   const IconComponent = style.Icon;
 
+  const toneByType = {
+    pdf: 'pdf',
+    word: 'word',
+    doc: 'word',
+    docx: 'word',
+    excel: 'excel',
+    xls: 'excel',
+    xlsx: 'excel',
+    ppt: 'ppt',
+    pptx: 'ppt',
+    powerpoint: 'ppt',
+    image: 'image',
+    jpg: 'image',
+    jpeg: 'image',
+    png: 'image',
+    webp: 'image',
+    gif: 'image',
+  };
+  const tone = toneByType[normType] || 'default';
+
   const compactBadgeClasses = {
-    pdf: 'bg-blue-700',
+    pdf: 'bg-red-700',
     word: 'bg-blue-600',
     doc: 'bg-blue-600',
     docx: 'bg-blue-600',
-    excel: 'bg-blue-600',
-    xls: 'bg-blue-600',
-    xlsx: 'bg-blue-600',
-    ppt: 'bg-blue-500',
-    pptx: 'bg-blue-500',
-    powerpoint: 'bg-blue-500',
-    image: 'bg-blue-400',
-    jpg: 'bg-blue-400',
-    jpeg: 'bg-blue-400',
-    png: 'bg-blue-400',
-    webp: 'bg-blue-400',
-    gif: 'bg-blue-400',
+    excel: 'bg-emerald-600',
+    xls: 'bg-emerald-600',
+    xlsx: 'bg-emerald-600',
+    ppt: 'bg-orange-600',
+    pptx: 'bg-orange-600',
+    powerpoint: 'bg-orange-600',
+    image: 'bg-purple-600',
+    jpg: 'bg-purple-600',
+    jpeg: 'bg-purple-600',
+    png: 'bg-purple-600',
+    webp: 'bg-purple-600',
+    gif: 'bg-purple-600',
   };
 
   const sizeClasses = {
@@ -133,7 +153,7 @@ export function DocumentIcon({ type, format, size = 'md', className = '' }) {
     >
       {size === 'sm' ? (
         <span
-          className={`document-format-badge ${compactBadgeClasses[normType] || 'bg-slate-600'}`}
+          className={`document-format-badge tone-${tone} ${compactBadgeClasses[normType] || 'bg-slate-600'}`}
           aria-hidden="true"
         >
           {compactMark()}
