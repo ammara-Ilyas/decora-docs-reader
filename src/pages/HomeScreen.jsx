@@ -4,13 +4,10 @@ import {
   ChevronRight,
   Clock,
   Eye,
-  FileSpreadsheet,
   FileText,
   FolderOpen,
   FolderPlus,
-  Image as ImageIcon,
   MoreVertical,
-  Presentation,
   Search,
   Star,
   Trash2,
@@ -29,14 +26,6 @@ const shortcutTheme = {
   excel: { label: 'Excel', mark: 'excel' },
   ppt: { label: 'PPT', mark: 'ppt' },
 };
-
-const fileTypeTiles = [
-  { type: 'pdf', label: 'PDF', Icon: FileText },
-  { type: 'word', label: 'Word', Icon: FileText },
-  { type: 'excel', label: 'Excel', Icon: FileSpreadsheet },
-  { type: 'ppt', label: 'PPT', Icon: Presentation },
-  { type: 'image', label: 'Image', Icon: ImageIcon },
-];
 
 export function HomeScreen() {
   const navigate = useNavigate();
@@ -94,24 +83,33 @@ export function HomeScreen() {
         </div>
       </header>
 
-      <section className="home-format-browser" aria-label="Browse documents by file type">
-        {fileTypeTiles.map(({ type, label, Icon }) => {
-          const category = categories.find((item) => item.type === type);
+      <section className="home-shortcuts home-shortcuts-top" aria-label="Document categories">
+        {shortcuts.map((category) => {
+          const theme = shortcutTheme[category.type] || shortcutTheme.all;
           return (
-            <button
-              key={type}
-              type="button"
-              className={`home-format-tile tone-${type}`}
-              aria-label={`Browse ${label} files`}
-              onClick={() => navigate(`/categories/${type}`)}
-            >
-              <span className="home-format-tile-icon"><Icon size={18} strokeWidth={2.1} /></span>
-              <span className="home-format-tile-label">{label}</span>
-              <span className="home-format-tile-count">{category?.count ?? 0}</span>
+            <button key={category.id} type="button" onClick={() => navigate(`/categories/${category.type}`)} className="home-shortcut">
+              <span className="home-shortcut-icon">
+                {theme.mark === 'folder' ? (
+                  <FolderOpen className="home-folder-mark" size={20} strokeWidth={2.2} />
+                ) : (
+                  <span className={`home-format-mark ${theme.mark}`}>{theme.mark === 'word' ? 'W' : theme.mark === 'excel' ? 'X' : theme.mark === 'ppt' ? 'P' : 'PDF'}</span>
+                )}
+              </span>
+              <span className="home-shortcut-label">{theme.label}</span>
             </button>
           );
         })}
       </section>
+
+      <button
+        type="button"
+        onClick={() => navigate('/recents')}
+        className="home-recent-banner home-recent-banner--compact"
+      >
+        <span className="home-recent-icon"><FileText size={18} fill="currentColor" /></span>
+        <span className="text-left"><strong>Recently Added</strong><small>Your latest files, all in one place</small></span>
+        <ChevronRight size={18} />
+      </button>
 
       <section className="home-stats" aria-label="Document statistics">
         <div className="home-stat-card">
@@ -138,30 +136,6 @@ export function HomeScreen() {
       </section>
 
       <HomeDropZone />
-
-      <section className="home-shortcuts" aria-label="Document categories">
-        {shortcuts.map((category) => {
-          const theme = shortcutTheme[category.type] || shortcutTheme.all;
-          return (
-            <button key={category.id} type="button" onClick={() => navigate(`/categories/${category.type}`)} className="home-shortcut">
-              <span className="home-shortcut-icon">
-                {theme.mark === 'folder' ? (
-                  <FolderOpen className="home-folder-mark" size={20} strokeWidth={2.2} />
-                ) : (
-                  <span className={`home-format-mark ${theme.mark}`}>{theme.mark === 'word' ? 'W' : theme.mark === 'excel' ? 'X' : theme.mark === 'ppt' ? 'P' : 'PDF'}</span>
-                )}
-              </span>
-              <span className="home-shortcut-label">{theme.label}</span>
-            </button>
-          );
-        })}
-      </section>
-
-      <button type="button" onClick={() => navigate('/recents')} className="home-recent-banner">
-        <span className="home-recent-icon"><FileText size={20} fill="currentColor" /></span>
-        <span className="text-left"><strong>Recently Added</strong><small>View your latest files in one place</small></span>
-        <ChevronRight size={19} />
-      </button>
 
       <section className="home-documents-section">
         <div className="home-section-title">

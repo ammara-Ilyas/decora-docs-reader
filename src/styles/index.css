@@ -3019,6 +3019,70 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
+.home-shortcuts-top {
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+
+.home-recent-banner--compact {
+  min-height: 52px;
+  margin-top: 2px;
+  padding: 7px 11px;
+  gap: 9px;
+  border-radius: 14px;
+}
+
+.home-recent-banner--compact .home-recent-icon {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  border-radius: 10px;
+}
+
+.home-recent-banner--compact strong {
+  font-size: 12px;
+}
+
+.home-recent-banner--compact small {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+@media (min-width: 840px) {
+  .home-reference-page {
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .home-reference-header,
+  .home-stats,
+  .home-dropzone {
+    grid-column: 1 / -1;
+  }
+
+  .home-shortcuts {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .home-recent-banner {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .home-stats {
+    grid-row: 4;
+  }
+
+  .home-dropzone {
+    grid-row: 5;
+  }
+
+  .home-documents-section {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+
 .android-launch-splash {
   position: fixed;
   inset: 0;
