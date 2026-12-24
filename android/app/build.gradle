@@ -2,9 +2,9 @@ apply plugin: 'com.android.application'
 
 def keystorePath = System.getenv("CM_KEYSTORE_PATH")
 def keystorePassword = System.getenv("CM_KEYSTORE_PASSWORD")
-def keyAlias = System.getenv("CM_KEY_ALIAS")
-def keyPassword = System.getenv("CM_KEY_PASSWORD")
-def releaseSigningConfigured = [keystorePath, keystorePassword, keyAlias, keyPassword].every { it }
+def releaseKeyAlias = System.getenv("CM_KEY_ALIAS")
+def releaseKeyPassword = System.getenv("CM_KEY_PASSWORD")
+def releaseSigningConfigured = [keystorePath, keystorePassword, releaseKeyAlias, releaseKeyPassword].every { it }
 def releaseBuildRequested = gradle.startParameter.taskNames.any { it.toLowerCase().contains("release") }
 
 if (releaseBuildRequested && !releaseSigningConfigured) {
@@ -32,8 +32,8 @@ android {
             if (releaseSigningConfigured) {
                storeFile file(keystorePath)
                storePassword keystorePassword
-               keyAlias keyAlias
-               keyPassword keyPassword
+               keyAlias releaseKeyAlias
+               keyPassword releaseKeyPassword
             }
         }
     }
