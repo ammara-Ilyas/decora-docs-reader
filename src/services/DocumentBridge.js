@@ -1,6 +1,6 @@
 import { registerPlugin } from '@capacitor/core';
 import {
-  SUPPORTED_MIME_ACCEPT,
+  CATEGORY_MIME_ACCEPT,
   buildWebDocumentRecord,
   isSupportedFile,
   validateWebFileSignature,
@@ -11,12 +11,17 @@ class DocumentBridgeWebFallback {
     return { document: null, documents: [], errors: [] };
   }
 
-  async openDocumentPicker() {
+  async openDocumentPicker({ type = 'all' } = {}) {
+    const accept = CATEGORY_MIME_ACCEPT[type];
+    if (!accept) {
+      throw new Error(`Unsupported document category: ${type}`);
+    }
+
     return new Promise((resolve) => {
       const input = document.createElement('input');
       input.type = 'file';
       input.multiple = true;
-      input.accept = SUPPORTED_MIME_ACCEPT;
+      input.accept = accept;
 
       input.onchange = async (e) => {
         const files = Array.from(e.target.files || []);

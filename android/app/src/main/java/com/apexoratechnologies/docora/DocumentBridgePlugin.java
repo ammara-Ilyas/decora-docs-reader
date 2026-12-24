@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.view.DragAndDropPermissions;
 import android.view.DragEvent;
@@ -381,28 +382,82 @@ public class DocumentBridgePlugin extends Plugin {
      */
     @PluginMethod
     public void openDocumentPicker(PluginCall call) {
+        String type = call.getString("type");
+        if (type == null || type.isEmpty()) {
+            type = "all";
+        }
+        if (!"all".equals(type)
+                && !"pdf".equals(type)
+                && !"word".equals(type)
+                && !"excel".equals(type)
+                && !"ppt".equals(type)
+                && !"image".equals(type)) {
+            call.reject("Unsupported document category: " + type);
+            return;
+        }
+
+        if ("image".equals(type) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Intent intent = new Intent(MediaStore.ACTION_PICK_IMAGES);
+            intent.setType("image/*");
+            intent.putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, MediaStore.getPickImagesMaxLimit());
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivityForResult(call, intent, "handleDocumentPickerResult");
+            return;
+        }
+
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("*/*");
-
-        String[] mimes = new String[] {
-            "application/pdf",
-            "application/msword",
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-            "application/vnd.ms-excel",
-            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            "application/vnd.ms-powerpoint",
-            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/gif"
-        };
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, mimes);
+        String[] mimes = getPickerMimeTypes(type);
+        if (mimes.length == 1) {
+            intent.setType(mimes[0]);
+        } else {
+            intent.setType("*/*");
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, mimes);
+        }
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
 
         startActivityForResult(call, intent, "handleDocumentPickerResult");
+    }
+
+    private String[] getPickerMimeTypes(String type) {
+        switch (type) {
+            case "pdf":
+                return new String[] { "application/pdf" };
+            case "word":
+                return new String[] {
+                    "application/msword",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                };
+            case "excel":
+                return new String[] {
+                    "application/vnd.ms-excel",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                };
+            case "ppt":
+                return new String[] {
+                    "application/vnd.ms-powerpoint",
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                };
+            case "image":
+                return new String[] { "image/*" };
+            case "all":
+                return new String[] {
+                    "application/pdf",
+                    "application/msword",
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "application/vnd.ms-excel",
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "application/vnd.ms-powerpoint",
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "image/gif"
+                };
+            default:
+                return new String[0];
+        }
     }
 
     @ActivityCallback

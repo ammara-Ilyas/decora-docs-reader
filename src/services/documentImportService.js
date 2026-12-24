@@ -59,16 +59,36 @@ class DocumentImportService {
   /**
    * Opens Android native document picker using Storage Access Framework (or browser file picker on web).
    */
-  async importFromNativePicker() {
+  async importFromNativePicker(type = 'all') {
     try {
-      const result = await DocumentBridge.openDocumentPicker();
+      const result = await DocumentBridge.openDocumentPicker({ type });
       if (!result || result.cancelled) {
         return { success: false, cancelled: true, count: 0, documents: [], duplicates: [], errors: [] };
       }
 
       const rawDocs = Array.isArray(result.documents) ? result.documents : [];
       const errors = Array.isArray(result.errors) ? result.errors : [];
-      const { documents, duplicates } = await this.persistWithDeduplication(rawDocs);
+      const matchingDocs = rawDocs.filter((doc) => type === 'all' || doc.type === type);
+      const mismatchedDocs = rawDocs.filter((doc) => type !== 'all' && doc.type !== type);
+      if (mismatchedDocs.length > 0) {
+        errors.push(`Only ${type} files can be imported from this category.`);
+        mismatchedDocs.forEach((doc) => {
+          if (doc.path && !doc.path.startsWith('/web_storage/')) {
+            DocumentBridge.deleteFile({ path: doc.path }).catch((error) => {
+              console.error('DocumentImportService: Could not remove a file rejected by category filter', error);
+            });
+          }
+          if (doc.uri?.startsWith('blob:')) {
+            try {
+              URL.revokeObjectURL(doc.uri);
+            } catch (error) {
+              console.warn('DocumentImportService: Could not release a rejected file preview URL', error);
+            }
+          }
+        });
+      }
+
+      const { documents, duplicates } = await this.persistWithDeduplication(matchingDocs);
 
       return {
         success: documents.length > 0,

@@ -4,10 +4,13 @@ import {
   ChevronRight,
   Clock,
   Eye,
+  FileSpreadsheet,
   FileText,
   FolderOpen,
   FolderPlus,
+  Image as ImageIcon,
   MoreVertical,
+  Presentation,
   Search,
   Star,
   Trash2,
@@ -27,9 +30,17 @@ const shortcutTheme = {
   ppt: { label: 'PPT', mark: 'ppt' },
 };
 
+const fileTypeTiles = [
+  { type: 'pdf', label: 'PDF', Icon: FileText },
+  { type: 'word', label: 'Word', Icon: FileText },
+  { type: 'excel', label: 'Excel', Icon: FileSpreadsheet },
+  { type: 'ppt', label: 'PPT', Icon: Presentation },
+  { type: 'image', label: 'Image', Icon: ImageIcon },
+];
+
 export function HomeScreen() {
   const navigate = useNavigate();
-  const { categories, recentlyAdded, recentlyOpened, favorites, markDocumentOpened, deleteDocument, importDocuments, showToast } = useDocuments();
+  const { categories, recentlyAdded, recentlyOpened, favorites, markDocumentOpened, deleteDocument, importDocuments } = useDocuments();
   const [isLoading, setIsLoading] = useState(true);
   const [openMenuId, setOpenMenuId] = useState(null);
 
@@ -83,19 +94,24 @@ export function HomeScreen() {
         </div>
       </header>
 
-      <button
-        type="button"
-        onClick={() =>
-          navigate('/search?category=all', {
-            state: { category: 'all', from: '/home' },
-          })
-        }
-        className="home-search"
-        aria-label="Search documents"
-      >
-        <Search size={17} strokeWidth={2.2} />
-        <span>Search your documents...</span>
-      </button>
+      <section className="home-format-browser" aria-label="Browse documents by file type">
+        {fileTypeTiles.map(({ type, label, Icon }) => {
+          const category = categories.find((item) => item.type === type);
+          return (
+            <button
+              key={type}
+              type="button"
+              className={`home-format-tile tone-${type}`}
+              aria-label={`Browse ${label} files`}
+              onClick={() => navigate(`/categories/${type}`)}
+            >
+              <span className="home-format-tile-icon"><Icon size={18} strokeWidth={2.1} /></span>
+              <span className="home-format-tile-label">{label}</span>
+              <span className="home-format-tile-count">{category?.count ?? 0}</span>
+            </button>
+          );
+        })}
+      </section>
 
       <section className="home-stats" aria-label="Document statistics">
         <div className="home-stat-card">

@@ -673,13 +673,13 @@
 }
 
 @media (min-width: 840px) {
-  .home-reference-page { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 28px; align-content: start; align-items: start; }
-  .home-reference-header, .home-search { grid-column: 1 / -1; }
-  .home-upgrade { grid-column: 1; grid-row: 3; }
-  .home-shortcuts { grid-column: 1; grid-row: 4; }
-  .home-recent-banner { grid-column: 1; grid-row: 5; }
-  .home-documents-section { grid-column: 2; grid-row: 3 / span 3; margin-top: 12px; }
-  .home-native-ad { grid-column: 1 / -1; width: min(100%, 600px); }
+  .home-reference-page { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr); grid-template-rows: auto auto auto auto 1fr auto; column-gap: 28px; align-content: start; align-items: start; }
+  .home-reference-header, .home-format-browser, .home-stats, .home-dropzone { grid-column: 1 / -1; }
+  .home-stats { grid-row: 3; }
+  .home-dropzone { grid-row: 4; }
+  .home-shortcuts { grid-column: 1; grid-row: 5; }
+  .home-recent-banner { grid-column: 1; grid-row: 6; }
+  .home-documents-section { grid-column: 2; grid-row: 5 / span 2; margin-top: 12px; }
   .document-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .reference-page .document-list > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
   .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
@@ -1373,7 +1373,7 @@ body {
 
 @media (min-width: 840px) {
   .home-reference-page {
-    grid-template-rows: auto auto auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr auto;
     column-gap: 28px;
     row-gap: 12px;
   }
@@ -1392,19 +1392,19 @@ body {
 
   .home-shortcuts {
     grid-column: 1;
-    grid-row: 6;
+    grid-row: 5;
     margin: 0;
   }
 
   .home-recent-banner {
     grid-column: 1;
-    grid-row: 7;
+    grid-row: 6;
     margin-top: 0;
   }
 
   .home-documents-section {
     grid-column: 2;
-    grid-row: 5 / span 3;
+    grid-row: 5 / span 2;
     margin-top: 0;
   }
 }
@@ -2933,6 +2933,92 @@ body,
   }
 }
 
+.home-format-browser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.home-format-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border: 1px solid #dce7f8;
+  border-radius: 13px;
+  color: #1e293b;
+  background: linear-gradient(145deg, #ffffff 0%, #f5f8ff 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, .06);
+  text-align: left;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.home-format-tile:active {
+  transform: scale(.97);
+}
+
+.home-format-tile-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.home-format-tile.tone-pdf .home-format-tile-icon {
+  color: #dc2626;
+  background: #fff0f0;
+}
+
+.home-format-tile.tone-word .home-format-tile-icon {
+  color: #2563eb;
+  background: #eaf1ff;
+}
+
+.home-format-tile.tone-excel .home-format-tile-icon {
+  color: #059669;
+  background: #e9f9f1;
+}
+
+.home-format-tile.tone-ppt .home-format-tile-icon {
+  color: #ea580c;
+  background: #fff3e9;
+}
+
+.home-format-tile.tone-image .home-format-tile-icon {
+  color: #7c3aed;
+  background: #f2ebff;
+}
+
+.home-format-tile-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-format-tile-count {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .android-launch-splash {
   position: fixed;
   inset: 0;
@@ -2956,16 +3042,6 @@ body,
   object-fit: contain;
 }
 
-.android-launch-splash__arrows {
-  position: absolute;
-  top: 45.8333%;
-  left: 42.96875%;
-  width: 14.0625%;
-  height: 9.375%;
-  transform-origin: center;
-  animation: android-launch-arrows-spin 1.2s linear infinite;
-}
-
 .android-launch-splash__title {
   position: absolute;
   top: 63.5%;
@@ -2977,10 +3053,4 @@ body,
   line-height: 1.2;
   white-space: nowrap;
   transform: translateX(-50%);
-}
-
-@keyframes android-launch-arrows-spin {
-  to {
-    transform: rotate(1turn);
-  }
 }

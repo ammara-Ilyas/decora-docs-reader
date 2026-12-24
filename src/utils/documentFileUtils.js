@@ -44,6 +44,15 @@ export const SUPPORTED_MIME_ACCEPT = [
   'image/gif',
 ].join(',');
 
+export const CATEGORY_MIME_ACCEPT = {
+  all: SUPPORTED_MIME_ACCEPT,
+  pdf: '.pdf,application/pdf',
+  word: '.doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  excel: '.xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  ppt: '.ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  image: 'image/*,.jpg,.jpeg,.png,.webp,.gif',
+};
+
 const SUPPORTED_MIME_SET = new Set([
   'application/pdf',
   'application/msword',

@@ -305,17 +305,27 @@ export function DocumentProvider({ children }) {
   }, [documents]);
 
   // Import documents via Android Storage Access Framework picker
-  const importDocuments = async () => {
+  const importDocuments = async (requestedType = 'all') => {
+    const type = typeof requestedType === 'string' ? requestedType : 'all';
+    const categoryName = {
+      all: 'documents',
+      pdf: 'PDF files',
+      word: 'Word files',
+      excel: 'Excel files',
+      ppt: 'PowerPoint files',
+      image: 'images',
+    }[type];
+
     setImportState((prev) => ({
       ...prev,
       isImporting: true,
-      message: 'Selecting files...',
+      message: `Selecting ${categoryName || 'files'}...`,
       progressCount: 0,
       totalCount: 0,
     }));
 
     try {
-      const result = await documentImportService.importFromNativePicker();
+      const result = await documentImportService.importFromNativePicker(type);
       if (result.cancelled) {
         setImportState((prev) => ({ ...prev, isImporting: false, message: '' }));
         return [];

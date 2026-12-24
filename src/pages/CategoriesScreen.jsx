@@ -43,6 +43,8 @@ export function CategoriesScreen() {
     });
   };
 
+  const handleImport = () => importDocuments(activeType);
+
   const currentCategory = categories.find((c) => c.type === activeType) || categories[0];
 
   // Filtered and sorted documents
@@ -66,7 +68,7 @@ export function CategoriesScreen() {
         rightActions={
           <HeaderQuickActions
             onSearch={handleOpenSearch}
-            onImport={importDocuments}
+            onImport={handleImport}
             searchLabel={`Search ${currentCategory.name}`}
           />
         }
@@ -111,7 +113,7 @@ export function CategoriesScreen() {
             title={`No ${currentCategory.name} Files`}
             description={`No documents found matching ${currentCategory.name} format.`}
             actionLabel={activeType === 'all' ? 'Import Documents' : 'Import Document'}
-            onAction={importDocuments}
+            onAction={handleImport}
           />
         ) : (
           <div className={`document-list pb-4 ${viewMode === 'grid' ? 'document-grid-view' : 'document-list-view'}`}>
